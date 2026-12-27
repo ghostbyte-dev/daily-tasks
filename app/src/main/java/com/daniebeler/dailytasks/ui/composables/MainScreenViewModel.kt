@@ -9,16 +9,20 @@ import com.daniebeler.dailytasks.db.Task
 import com.daniebeler.dailytasks.db.isDueOn
 import com.daniebeler.dailytasks.repository.RoutineRepository
 import com.daniebeler.dailytasks.repository.TaskRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesIntoMap
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metrox.viewmodel.ViewModelKey
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
-import javax.inject.Inject
 
-@HiltViewModel
-class MainScreenViewModel @Inject constructor(
+@Inject
+@ViewModelKey
+@ContributesIntoMap(AppScope::class)
+class MainScreenViewModel(
     private val taskRepository: TaskRepository, private val routineRepository: RoutineRepository
 ) : ViewModel() {
 

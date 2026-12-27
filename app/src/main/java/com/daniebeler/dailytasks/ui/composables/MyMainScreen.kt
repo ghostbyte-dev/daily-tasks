@@ -12,20 +12,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.daniebeler.dailytasks.utils.imeAwareInsets
+import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 
 @Composable
 fun MyMainScreen(
-    viewModel: MainScreenViewModel = hiltViewModel(
-        checkNotNull(
-            LocalViewModelStoreOwner.current
-        ) {
-            "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-        }, "12"
-    )
+    viewModel: MainScreenViewModel = metroViewModel()
 ) {
 
     val scope = rememberCoroutineScope()

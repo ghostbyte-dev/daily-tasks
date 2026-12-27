@@ -3,9 +3,10 @@ package com.daniebeler.dailytasks.repository
 import com.daniebeler.dailytasks.db.Task
 import com.daniebeler.dailytasks.db.TaskDao
 import java.time.LocalDate
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-class TaskRepository @Inject constructor(
+@Inject
+class TaskRepository(
     private val taskDao: TaskDao
 ) {
     suspend fun getTasksOfToday(): List<Task> {

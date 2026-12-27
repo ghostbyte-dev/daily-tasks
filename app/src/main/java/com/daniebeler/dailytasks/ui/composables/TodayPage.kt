@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -50,8 +51,7 @@ fun TodayPage(
 
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -67,13 +67,16 @@ fun TodayPage(
 
             if (tasks.isEmpty()) {
                 item {
-                    Box(
+                    Column(
                         modifier = Modifier
                             .padding(vertical = 56.dp)
                             .fillMaxWidth(),
-                        contentAlignment = Alignment.Center
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Nothing planned yet. Add your most important tasks for today.")
+                        Text(
+                            text = "Nothing planned yet. Add your most important tasks for today.",
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
             } else {

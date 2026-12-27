@@ -2,16 +2,20 @@ plugins {
     alias(libs.plugins.android.application)
     id("com.google.devtools.ksp")
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.hilt)
+    alias(libs.plugins.metro)
 }
 
 android {
     namespace = "com.daniebeler.dailytasks"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.daniebeler.dailytasks"
-        minSdk = 26
+        minSdk = 28
         targetSdk = 37
         versionCode = 7
         versionName = "2.0.1"
@@ -62,11 +66,9 @@ dependencies {
     implementation(libs.androidx.material.icons.core)
     implementation(libs.androidx.material.icons.extended)
 
-    implementation(libs.androidx.hilt.work)
-    implementation(libs.dagger.hilt)
-    implementation(libs.hilt.naviation)
+    implementation(libs.metrox.android)
+    implementation(libs.metrox.viewmodel.compose)
     implementation(libs.androidx.work.runtime.ktx)
-    ksp(libs.dagger.hilt.compiler)
     implementation(libs.reorderable)
 
     // Preferences DataStore

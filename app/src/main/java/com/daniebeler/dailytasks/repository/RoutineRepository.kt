@@ -2,9 +2,10 @@ package com.daniebeler.dailytasks.repository
 
 import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.db.RoutineDao
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-class RoutineRepository @Inject constructor(
+@Inject
+class RoutineRepository(
     private val dao: RoutineDao
 ) {
     suspend fun getAll() = dao.getAll()

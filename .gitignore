@@ -32,3 +32,10 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+
+# Kotlin
+.kotlin/

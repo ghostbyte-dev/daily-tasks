@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.metrox.android)
     implementation(libs.metrox.viewmodel.compose)
     implementation(libs.reorderable)
+    implementation(libs.kotlinx.datetime)
 
     implementation(libs.androidx.room.runtime)
     ksp(libs.androidx.room.compiler)

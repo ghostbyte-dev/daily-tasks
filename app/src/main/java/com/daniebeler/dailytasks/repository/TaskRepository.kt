@@ -2,7 +2,8 @@ package com.daniebeler.dailytasks.repository
 
 import com.daniebeler.dailytasks.db.Task
 import com.daniebeler.dailytasks.db.TaskDao
-import java.time.LocalDate
+import com.daniebeler.dailytasks.utils.today
+import com.daniebeler.dailytasks.utils.tomorrow
 import dev.zacsweers.metro.Inject
 
 @Inject
@@ -10,11 +11,11 @@ class TaskRepository(
     private val taskDao: TaskDao
 ) {
     suspend fun getTasksOfToday(): List<Task> {
-        return taskDao.getTasksFromDay(LocalDate.now().toEpochDay())
+        return taskDao.getTasksFromDay(today().toEpochDays())
     }
 
     suspend fun getTasksOfTomorrow(): List<Task> {
-        return taskDao.getTasksFromDay(LocalDate.now().toEpochDay().plus(1))
+        return taskDao.getTasksFromDay(tomorrow().toEpochDays())
     }
 
     suspend fun storeTask(task: Task): Long {

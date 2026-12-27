@@ -9,6 +9,8 @@ import com.daniebeler.dailytasks.db.Task
 import com.daniebeler.dailytasks.db.isDueOn
 import com.daniebeler.dailytasks.repository.RoutineRepository
 import com.daniebeler.dailytasks.repository.TaskRepository
+import com.daniebeler.dailytasks.utils.today
+import com.daniebeler.dailytasks.utils.tomorrow
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -17,7 +19,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.time.LocalDate
 
 @Inject
 @ViewModelKey
@@ -51,7 +52,7 @@ class MainScreenViewModel(
 
     /** Creates today's task for every routine that is due and hasn't been generated yet. */
     private suspend fun generateDueRoutines() = generateMutex.withLock {
-        val today = LocalDate.now().toEpochDay()
+        val today = today().toEpochDays()
         var nextOrder = taskRepository.getTasksOfToday().size
         routineRepository.getAll().forEach { routine ->
             if (routine.lastGeneratedDate < today && routine.isDueOn(today)) {
@@ -74,10 +75,10 @@ class MainScreenViewModel(
         if (isForToday) listToday else listTomorrow
 
     fun addTask(text: String, isForToday: Boolean) {
-        val date = if (isForToday) LocalDate.now() else LocalDate.now().plusDays(1)
+        val date = if (isForToday) today() else tomorrow()
         val list = if (isForToday) listToday else listTomorrow
         viewModelScope.launch {
-            val epochDay = date.toEpochDay()
+            val epochDay = date.toEpochDays()
             val task = Task(
                 id = 0,
                 date = epochDay,
@@ -145,7 +146,7 @@ class MainScreenViewModel(
 
     fun addRoutine(name: String, intervalDays: Int) {
         viewModelScope.launch {
-            val tomorrow = LocalDate.now().plusDays(1).toEpochDay()
+            val tomorrow = tomorrow().toEpochDays()
             routineRepository.add(
                 Routine(name = name, intervalDays = intervalDays, startDate = tomorrow)
             )

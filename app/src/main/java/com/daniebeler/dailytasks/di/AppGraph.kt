@@ -25,9 +25,7 @@ interface AppGraph : MetroAppComponentProviders, ViewModelGraph {
     @SingleIn(AppScope::class)
     @Provides
     fun provideAppDatabase(context: Context): AppDatabase =
-        Room.databaseBuilder(
-            context, AppDatabase::class.java, DB_NAME
-        ).build()
+        Room.databaseBuilder<AppDatabase>(context, DB_NAME).build()
 
     @Provides
     fun provideTaskDao(db: AppDatabase): TaskDao = db.taskDao()

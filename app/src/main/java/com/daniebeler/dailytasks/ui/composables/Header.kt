@@ -19,18 +19,23 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.R
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import com.daniebeler.dailytasks.utils.today
+import com.daniebeler.dailytasks.utils.tomorrow
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.format.DayOfWeekNames
+import kotlinx.datetime.format.MonthNames
+import kotlinx.datetime.format.Padding
+import kotlinx.datetime.format.char
 
 @Composable
 fun TodayHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
     DayHeader(
         title = stringResource(R.string.today),
-        date = LocalDate.now(),
+        date = today(),
         navLabel = "Plan tomorrow",
         navForward = true,
         onNavigate = onNavigate,
@@ -42,7 +47,7 @@ fun TodayHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
 fun TomorrowHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
     DayHeader(
         title = stringResource(R.string.tomorrow),
-        date = LocalDate.now().plusDays(1),
+        date = tomorrow(),
         navLabel = "Today",
         navForward = false,
         onNavigate = onNavigate,
@@ -59,9 +64,17 @@ private fun DayHeader(
     onNavigate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val locale = LocalLocale.current.platformLocale
-    val formatter = remember(locale) {
-        DateTimeFormatter.ofPattern("EEEE, MMMM d", locale)
+    val dayNames = stringArrayResource(R.array.day_names).toList()
+    val monthNames = stringArrayResource(R.array.month_names).toList()
+    val dateFormat = remember(dayNames, monthNames) {
+        // e.g. "Sunday, December 27"
+        LocalDate.Format {
+            dayOfWeek(DayOfWeekNames(dayNames))
+            chars(", ")
+            monthName(MonthNames(monthNames))
+            char(' ')
+            day(padding = Padding.NONE)
+        }
     }
 
     Row(
@@ -78,7 +91,7 @@ private fun DayHeader(
             )
 
             Text(
-                text = date.format(formatter),
+                text = dateFormat.format(date),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

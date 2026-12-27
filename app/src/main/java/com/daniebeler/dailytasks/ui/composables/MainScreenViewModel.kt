@@ -30,8 +30,6 @@ class MainScreenViewModel(
         private set
     var listTomorrow = mutableStateOf<List<Task>>(emptyList())
         private set
-    var listOld = mutableStateOf<List<Task>>(emptyList())
-        private set
 
     var routines = mutableStateOf<List<Routine>>(emptyList())
         private set
@@ -47,7 +45,6 @@ class MainScreenViewModel(
             generateDueRoutines()
             listToday.value = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
             listTomorrow.value = taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
-            listOld.value = taskRepository.getExpiredTasks()
             routines.value = routineRepository.getAll()
         }
     }
@@ -63,7 +60,6 @@ class MainScreenViewModel(
                     Task(
                         id = 0,
                         date = today,
-                        lastInteracted = today,
                         name = routine.name,
                         isCompleted = false,
                         orderNumber = nextOrder++,
@@ -85,7 +81,6 @@ class MainScreenViewModel(
             val task = Task(
                 id = 0,
                 date = epochDay,
-                lastInteracted = epochDay,
                 name = text,
                 isCompleted = false,
                 orderNumber = list.value.size

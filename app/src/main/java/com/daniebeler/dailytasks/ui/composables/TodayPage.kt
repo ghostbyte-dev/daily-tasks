@@ -37,8 +37,6 @@ fun TodayPage(
     val tasks by viewModel.listToday
 
     val doneCount = tasks.count { it.isCompleted }
-    val focusTaskId = tasks.firstOrNull { !it.isCompleted }?.id
-
 
     val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
         viewModel.moveTask(from.index, to.index, isForToday = true)

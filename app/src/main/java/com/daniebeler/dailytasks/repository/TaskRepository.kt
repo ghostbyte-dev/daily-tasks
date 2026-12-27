@@ -17,24 +17,20 @@ class TaskRepository(
         return taskDao.getTasksFromDay(LocalDate.now().toEpochDay().plus(1))
     }
 
-    suspend fun getExpiredTasks(): List<Task> {
-        return taskDao.getExpiredTasks(LocalDate.now().toEpochDay())
-    }
-
     suspend fun storeTask(task: Task): Long {
         return taskDao.insertTask(task)
     }
 
     suspend fun updateTask(id: Long, isCompleted: Boolean) {
-        taskDao.updateTask(id, isCompleted, LocalDate.now().toEpochDay())
+        taskDao.updateTask(id, isCompleted)
     }
 
     suspend fun updateTaskOrder(id: Long, orderNumber: Int) {
-        taskDao.updateTaskText(id, orderNumber, LocalDate.now().toEpochDay())
+        taskDao.updateTaskText(id, orderNumber)
     }
 
     suspend fun updateTaskText(id: Long, text: String) {
-        taskDao.updateTaskText(id, text, LocalDate.now().toEpochDay())
+        taskDao.updateTaskText(id, text)
     }
 
     suspend fun deleteTask(id: Long) {

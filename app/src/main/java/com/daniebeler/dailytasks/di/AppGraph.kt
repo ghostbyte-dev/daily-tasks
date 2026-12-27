@@ -3,8 +3,6 @@ package com.daniebeler.dailytasks.di
 import android.content.Context
 import androidx.room.Room
 import com.daniebeler.dailytasks.db.AppDatabase
-import com.daniebeler.dailytasks.db.MIGRATION_2_3
-import com.daniebeler.dailytasks.db.MIGRATION_3_4
 import com.daniebeler.dailytasks.db.RoutineDao
 import com.daniebeler.dailytasks.db.TaskDao
 import com.daniebeler.dailytasks.utils.DB_NAME
@@ -29,7 +27,7 @@ interface AppGraph : MetroAppComponentProviders, ViewModelGraph {
     fun provideAppDatabase(context: Context): AppDatabase =
         Room.databaseBuilder(
             context, AppDatabase::class.java, DB_NAME
-        ).addMigrations(MIGRATION_2_3, MIGRATION_3_4).build()
+        ).build()
 
     @Provides
     fun provideTaskDao(db: AppDatabase): TaskDao = db.taskDao()

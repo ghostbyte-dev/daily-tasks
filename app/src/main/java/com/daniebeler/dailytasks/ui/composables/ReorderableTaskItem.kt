@@ -45,7 +45,6 @@ fun LazyItemScope.ReorderableTaskItem(
                 name = task.name,
                 onClick = { showEdit = true },
                 isCompleted = task.isCompleted,
-                today = isForToday,
                 completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
         }
     }

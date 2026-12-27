@@ -16,7 +16,6 @@ fun IvyLeeTaskItem(
     name: String,
     onClick: () -> Unit = {},
     isCompleted: Boolean,
-    today: Boolean,
     completeItem: () -> Unit
 ) {
     val completedColor = if (isSystemInDarkTheme()) Color(0xFF2E5E33) else Color(0xFFC8E6C9)

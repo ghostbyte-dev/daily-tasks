@@ -18,17 +18,14 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE date = :day")
     suspend fun getTasksFromDay(day: Long): List<Task>
 
-    @Query("SELECT * FROM tasks WHERE (date < :today AND lastInteracted = :today AND isCompleted) OR (not isCompleted AND date < :today)")
-    suspend fun getExpiredTasks(today: Long): List<Task>
+    @Query("UPDATE tasks SET isCompleted = :isCompleted WHERE id = :id")
+    suspend fun updateTask(id: Long, isCompleted: Boolean)
 
-    @Query("UPDATE tasks SET lastInteracted = :lastInteracted, isCompleted = :isCompleted WHERE id = :id")
-    suspend fun updateTask(id: Long, isCompleted: Boolean, lastInteracted: Long)
+    @Query("UPDATE tasks SET name = :text WHERE id = :id")
+    suspend fun updateTaskText(id: Long, text: String)
 
-    @Query("UPDATE tasks SET lastInteracted = :lastInteracted, name = :text WHERE id = :id")
-    suspend fun updateTaskText(id: Long, text: String, lastInteracted: Long)
-
-    @Query("UPDATE tasks SET lastInteracted = :lastInteracted, orderNumber = :orderNumber WHERE id = :id")
-    suspend fun updateTaskText(id: Long, orderNumber: Int, lastInteracted: Long)
+    @Query("UPDATE tasks SET orderNumber = :orderNumber WHERE id = :id")
+    suspend fun updateTaskText(id: Long, orderNumber: Int)
 
     @Delete()
     suspend fun deleteTask(task: Task)

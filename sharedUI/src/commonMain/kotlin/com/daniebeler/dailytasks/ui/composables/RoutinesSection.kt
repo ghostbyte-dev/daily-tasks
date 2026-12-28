@@ -1,17 +1,15 @@
 package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -21,15 +19,21 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.every_day
 import com.daniebeler.dailytasks.resources.every_n_days
+import com.daniebeler.dailytasks.resources.ic_plus
 import com.daniebeler.dailytasks.resources.new_routine
 import com.daniebeler.dailytasks.resources.routines
+import com.daniebeler.dailytasks.resources.routines_empty
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -43,43 +47,49 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
     var editing by remember { mutableStateOf<Routine?>(null) }
     var showNew by rememberSaveable { mutableStateOf(false) }
 
-    Column(
-        modifier = modifier.fillMaxWidth()
-    ) {
-        Text(
-            stringResource(Res.string.routines),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-        )
-
-        routines.forEachIndexed { index, routine ->
-            if (index > 0) {
-                ListDivider()
-            }
-            ListItem(
+    OutlinedPanel(modifier = modifier) {
+        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+            Row(
                 modifier = Modifier
-                    .clickable { editing = routine }
-                    // Together with the padding of the ListItem, this lines up with the tasks
-                    .padding(horizontal = 4.dp),
-                colors = ListItemDefaults.colors(
-                    containerColor = Color.Transparent
-                ),
-                leadingContent = { Icon(Icons.Rounded.Repeat, contentDescription = null) },
-                headlineContent = { Text(routine.name) },
-                supportingContent = { Text(intervalLabel(routine.intervalDays)) }
-            )
-        }
+                    .fillMaxWidth()
+                    // The button brings its own spacing at the end
+                    .padding(start = 20.dp, end = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = stringResource(Res.string.routines),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .weight(1f)
+                        .semantics { heading() }
+                )
+                TextButton(onClick = { showNew = true }) {
+                    Icon(
+                        painter = painterResource(Res.drawable.ic_plus),
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                    )
+                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+                    Text(stringResource(Res.string.new_routine))
+                }
+            }
 
-        TextButton(
-            onClick = { showNew = true },
-            modifier = Modifier.padding(horizontal = 8.dp)
-        ) {
-            Icon(
-                Icons.Rounded.Add,
-                contentDescription = null,
-                modifier = Modifier.size(ButtonDefaults.IconSize)
-            )
-            Text(stringResource(Res.string.new_routine), modifier = Modifier.padding(start = ButtonDefaults.IconSpacing))
+            if (routines.isEmpty()) {
+                Text(
+                    text = stringResource(Res.string.routines_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 12.dp)
+                )
+            }
+
+            routines.forEachIndexed { index, routine ->
+                if (index > 0) {
+                    ListDivider()
+                }
+                RoutineRow(routine = routine, onClick = { editing = routine })
+            }
         }
     }
 
@@ -97,6 +107,29 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
             onDismiss = { editing = null },
             onSave = { name, interval -> viewModel.updateRoutine(routine.id, name, interval) },
             onDelete = { viewModel.deleteRoutine(routine.id) }
+        )
+    }
+}
+
+@Composable
+private fun RoutineRow(routine: Routine, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        Text(
+            text = routine.name,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f)
+        )
+        Text(
+            text = intervalLabel(routine.intervalDays),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

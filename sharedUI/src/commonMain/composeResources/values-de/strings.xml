@@ -13,6 +13,8 @@
     <string name="plan_tomorrow">Morgen planen</string>
     <string name="new_task">Neue Aufgabe</string>
     <string name="nothing_planned">Noch nichts geplant. Füge deine wichtigsten Aufgaben für heute hinzu.</string>
+    <string name="nothing_planned_tomorrow">Noch nichts geplant. Füge deine wichtigsten Aufgaben für morgen hinzu.</string>
+    <string name="routines_empty">Wiederkehrende Aufgaben erscheinen automatisch auf deiner Liste, wenn sie fällig sind.</string>
     <string name="progress_all_done">Alles erledigt. Genieß den Rest des Tages!</string>
     <string name="progress_start">Beginne mit der ersten Aufgabe. Eine nach der anderen.</string>
     <string name="progress_halfway">Mehr als die Hälfte ist geschafft!</string>

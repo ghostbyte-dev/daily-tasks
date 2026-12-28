@@ -12,6 +12,8 @@
     <string name="plan_tomorrow">Plan tomorrow</string>
     <string name="new_task">New Task</string>
     <string name="nothing_planned">Nothing planned yet. Add your most important tasks for today.</string>
+    <string name="nothing_planned_tomorrow">Nothing planned yet. Add your most important tasks for tomorrow.</string>
+    <string name="routines_empty">Repeating tasks show up on your list automatically when they are due.</string>
     <string name="progress_all_done">All done. Enjoy the rest of your day!</string>
     <string name="progress_start">Start with the first task. One at a time.</string>
     <string name="progress_halfway">More than halfway there!</string>

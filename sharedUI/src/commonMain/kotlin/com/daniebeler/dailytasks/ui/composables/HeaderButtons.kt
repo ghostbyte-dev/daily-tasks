@@ -12,6 +12,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.back
+import com.daniebeler.dailytasks.resources.ic_back
 import com.daniebeler.dailytasks.resources.ic_plus
 import com.daniebeler.dailytasks.resources.ic_settings
 import com.daniebeler.dailytasks.resources.new_task
@@ -28,6 +30,11 @@ fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
 @Composable
 fun NewTaskButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     HeaderButton(Res.drawable.ic_plus, stringResource(Res.string.new_task), onClick, modifier)
+}
+
+@Composable
+fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    HeaderButton(Res.drawable.ic_back, stringResource(Res.string.back), onClick, modifier)
 }
 
 @Composable

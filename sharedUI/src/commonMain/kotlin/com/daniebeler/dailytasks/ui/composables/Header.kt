@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,6 +26,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import com.daniebeler.dailytasks.resources.settings
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
@@ -43,10 +46,15 @@ import kotlinx.datetime.format.char
 
 private val HeaderHeight = 120.dp
 
+/** Space that the header covers, including the status bar. */
+@Composable
+fun headerHeight(): Dp =
+    WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + HeaderHeight
+
 /** Space that the header and footer cover. Lists need it as padding, as they scroll below both. */
 @Composable
 fun pagePadding(): PaddingValues = PaddingValues(
-    top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + HeaderHeight,
+    top = headerHeight(),
     bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + FooterHeight
 )
 
@@ -76,6 +84,15 @@ fun TomorrowHeader(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
+fun SettingsHeader(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    PageHeader(
+        title = stringResource(Res.string.settings),
+        modifier = modifier,
+        navigation = { BackButton(onClick = onBack) }
+    )
+}
+
+@Composable
 private fun DayHeader(
     title: String,
     date: LocalDate,
@@ -96,12 +113,33 @@ private fun DayHeader(
         }
     }
 
+    PageHeader(
+        title = title,
+        subtitle = dateFormat.format(date),
+        modifier = modifier,
+        actions = {
+            if (onNewTask != null) {
+                NewTaskButton(onClick = onNewTask)
+            }
+            SettingsButton(onClick = onOpenSettings)
+        }
+    )
+}
+
+@Composable
+private fun PageHeader(
+    title: String,
+    modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    navigation: (@Composable () -> Unit)? = null,
+    actions: @Composable RowScope.() -> Unit = {}
+) {
     val background = MaterialTheme.colorScheme.background
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            // The list fades out below the header
+            // The content fades out below the header
             .background(
                 Brush.verticalGradient(
                     0f to background,
@@ -120,7 +158,13 @@ private fun DayHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            navigation?.invoke()
+
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = if (navigation != null) 8.dp else 0.dp)
+            ) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleLarge,
@@ -130,17 +174,16 @@ private fun DayHeader(
                     modifier = Modifier.semantics { heading() }
                 )
 
-                Text(
-                    text = dateFormat.format(date),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (subtitle != null) {
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
 
-            if (onNewTask != null) {
-                NewTaskButton(onClick = onNewTask)
-            }
-            SettingsButton(onClick = onOpenSettings)
+            actions()
         }
     }
 }

@@ -2,9 +2,9 @@ package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -23,35 +23,70 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.ic_plus
+import com.daniebeler.dailytasks.resources.new_task
 import com.daniebeler.dailytasks.resources.plan_tomorrow
 import com.daniebeler.dailytasks.resources.today
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 internal val FooterHeight = 82.dp
 
 @Composable
-fun TodayFooter(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    DayFooter(stringResource(Res.string.plan_tomorrow), forward = true, onClick = onClick, modifier = modifier)
+fun TodayFooter(onPlanTomorrow: () -> Unit, modifier: Modifier = Modifier) {
+    PageFooter(modifier) {
+        FooterButton(onClick = onPlanTomorrow) {
+            Text(stringResource(Res.string.plan_tomorrow), style = MaterialTheme.typography.labelLarge)
+            Icon(
+                Icons.AutoMirrored.Rounded.ArrowForward,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
+        }
+    }
 }
 
 @Composable
-fun TomorrowFooter(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    DayFooter(stringResource(Res.string.today), forward = false, onClick = onClick, modifier = modifier)
-}
-
-@Composable
-private fun DayFooter(
-    label: String,
-    forward: Boolean,
-    onClick: () -> Unit,
+fun TomorrowFooter(
+    onBackToToday: () -> Unit,
+    onNewTask: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    PageFooter(modifier) {
+        FooterButton(onClick = onBackToToday) {
+            Icon(
+                Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize)
+            )
+            Text(stringResource(Res.string.today), style = MaterialTheme.typography.labelLarge)
+        }
+        // Planning is what this page is for, so this is the main action
+        FooterButton(onClick = onNewTask, modifier = Modifier.weight(1f), prominent = true) {
+            Icon(
+                painterResource(Res.drawable.ic_plus),
+                contentDescription = null,
+                modifier = Modifier.size(22.dp)
+            )
+            Text(
+                stringResource(Res.string.new_task),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1
+            )
+        }
+    }
+}
+
+/** Counterpart of the header: the list fades out below the footer. */
+@Composable
+private fun PageFooter(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     val background = MaterialTheme.colorScheme.background
 
-    // Counterpart of the header: the list fades out below the footer
-    Box(
+    Row(
         modifier = modifier
             .fillMaxWidth()
             .background(
@@ -63,43 +98,38 @@ private fun DayFooter(
             )
             .padding(top = 24.dp)
             .navigationBarsPadding()
-            .height(FooterHeight),
-        contentAlignment = Alignment.Center
+            .height(FooterHeight)
+            .padding(horizontal = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content
+    )
+}
+
+/** Looks like the round buttons in the header, or is filled if it is [prominent]. */
+@Composable
+private fun FooterButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    prominent: Boolean = false,
+    content: @Composable RowScope.() -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+
+    Surface(
+        onClick = onClick,
+        modifier = modifier.height(50.dp),
+        shape = CircleShape,
+        color = if (prominent) colors.primary else colors.surfaceContainerLow,
+        contentColor = if (prominent) colors.onPrimary else colors.onSurface,
+        border = if (prominent) null
+        else BorderStroke(width = 1.dp, color = colors.outlineVariant.copy(alpha = 0.5f))
     ) {
-        // Same look as the round buttons in the header
-        Surface(
-            onClick = onClick,
-            modifier = Modifier.height(50.dp),
-            shape = CircleShape,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            contentColor = MaterialTheme.colorScheme.onSurface,
-            border = BorderStroke(
-                width = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
-            )
-        ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 20.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                if (!forward) {
-                    Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize)
-                    )
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                }
-                Text(label, style = MaterialTheme.typography.labelLarge)
-                if (forward) {
-                    Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                    Icon(
-                        Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        modifier = Modifier.size(ButtonDefaults.IconSize)
-                    )
-                }
-            }
-        }
+        Row(
+            modifier = Modifier.padding(horizontal = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+            content = content
+        )
     }
 }

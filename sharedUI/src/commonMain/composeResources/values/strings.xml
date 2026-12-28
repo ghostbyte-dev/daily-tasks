@@ -7,8 +7,8 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="back">Back</string>
-    <string name="new_task_for_today">New task for today:</string>
-    <string name="new_task_for_tomorrow">New task for tomorrow:</string>
+    <string name="new_task_for_today">New task for today</string>
+    <string name="new_task_for_tomorrow">New task for tomorrow</string>
     <string name="plan_tomorrow">Plan tomorrow</string>
     <string name="new_task">New Task</string>
     <string name="nothing_planned">Nothing planned yet. Add your most important tasks for today.</string>
@@ -20,10 +20,10 @@
     <string name="progress_good_start">Good start, keep going.</string>
     <string name="progress_count">%1$d of %2$d done</string>
     <string name="edit_task">Edit task</string>
-    <string name="task">Task</string>
+    <string name="task_placeholder">What do you want to get done?</string>
     <string name="delete">Delete</string>
     <string name="routines">Routines</string>
-    <string name="routine">Routine</string>
+    <string name="routine_placeholder">What do you want to repeat?</string>
     <string name="new_routine">New routine</string>
     <string name="edit_routine">Edit routine</string>
     <string name="daily">Daily</string>

@@ -8,9 +8,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -24,6 +21,7 @@ fun TomorrowPage(
     viewModel: MainScreenViewModel,
     onNavigateToToday: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenSheet: (MainSheet) -> Unit
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
@@ -34,8 +32,6 @@ fun TomorrowPage(
         viewModel.moveTask(from.key, to.key, isForToday = false)
     }
 
-    var showNewTask by rememberSaveable { mutableStateOf(false) }
-
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
@@ -45,6 +41,7 @@ fun TomorrowPage(
             item {
                 RoutinesSection(
                     viewModel = viewModel,
+                    onOpenSheet = onOpenSheet,
                     modifier = Modifier
                         .padding(horizontal = 20.dp)
                         .padding(bottom = 12.dp)
@@ -63,7 +60,8 @@ fun TomorrowPage(
                         task = task,
                         index = index,
                         isForToday = false,
-                        viewModel = viewModel
+                        viewModel = viewModel,
+                        onEdit = { onOpenSheet(MainSheet.EditTask(task.id)) }
                     )
                 }
             }
@@ -73,15 +71,8 @@ fun TomorrowPage(
 
         TomorrowFooter(
             onBackToToday = onNavigateToToday,
-            onNewTask = { showNewTask = true },
+            onNewTask = { onOpenSheet(MainSheet.NewTask(isForToday = false)) },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
-    }
-
-    if (showNewTask) {
-        NewTaskBottomSheet(
-            isForToday = false,
-            onDismiss = { showNewTask = false },
-            onSave = { viewModel.addTask(it, isForToday = false) })
     }
 }

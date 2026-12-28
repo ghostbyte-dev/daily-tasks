@@ -13,14 +13,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -41,15 +39,16 @@ import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.delete
 import com.daniebeler.dailytasks.resources.save
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * Sheet to create or edit something with a name. [content] is shown below the name.
  *
- * Without [onDelete] it is for something new, so it opens the keyboard right away.
+ * Has to be placed on top of the page. Without [onDelete] it is for something new, so it opens
+ * the keyboard right away.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NameBottomSheet(
     title: String,
@@ -62,18 +61,23 @@ fun NameBottomSheet(
     content: (@Composable () -> Unit)? = null
 ) {
     val colors = MaterialTheme.colorScheme
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
     val focusRequester = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     var name by rememberSaveable { mutableStateOf(initialName) }
+    var visible by remember { mutableStateOf(false) }
     // Ignores further taps while the sheet animates out
     var closing by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) { visible = true }
 
     // Animates out first, then removes the sheet from the composition
     fun close(afterwards: () -> Unit = {}) {
         if (closing) return
         closing = true
-        scope.launch { sheetState.hide() }.invokeOnCompletion {
+        visible = false
+        focusManager.clearFocus()
+        scope.launch { delay(SHEET_EXIT_MILLIS.toLong()) }.invokeOnCompletion {
             afterwards()
             onDismiss()
         }
@@ -86,16 +90,12 @@ fun NameBottomSheet(
         close()
     }
 
-    if (onDelete == null) {
-        LaunchedEffect(Unit) { focusRequester.requestFocus() }
-    }
+    SlidingSheet(visible = visible, onClose = { close() }) {
+        if (onDelete == null) {
+            // Right away, so that the keyboard and the sheet slide in together
+            LaunchedEffect(Unit) { focusRequester.requestFocus() }
+        }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = colors.background,
-        contentColor = colors.onBackground
-    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

@@ -5,10 +5,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -24,10 +20,9 @@ fun LazyItemScope.ReorderableTaskItem(
     task: Task,
     index: Int,
     isForToday: Boolean,
-    viewModel: MainScreenViewModel
+    viewModel: MainScreenViewModel,
+    onEdit: () -> Unit
 ) {
-    var showEdit by rememberSaveable { mutableStateOf(false) }
-
     val haptic = LocalHapticFeedback.current
 
     ReorderableItem(reorderableState, key = task.id) { isDragging ->
@@ -48,17 +43,9 @@ fun LazyItemScope.ReorderableTaskItem(
                 IvyLeeTaskItem(
                     name = task.name,
                     isCompleted = task.isCompleted,
-                    onClick = { showEdit = true },
+                    onClick = onEdit,
                     completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
             }
         }
-    }
-
-    if (showEdit) {
-        EditTaskBottomSheet(
-            initialName = task.name,
-            onDismiss = { showEdit = false },
-            onSave = { viewModel.updateTaskName(task.id, it) },
-            onDelete = { viewModel.deleteTask(task.id) })
     }
 }

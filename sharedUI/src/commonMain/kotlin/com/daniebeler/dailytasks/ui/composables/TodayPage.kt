@@ -8,9 +8,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -23,7 +20,8 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
 fun TodayPage(
     viewModel: MainScreenViewModel,
     onNavigateToTomorrow: () -> Unit,
-    onOpenSettings: () -> Unit
+    onOpenSettings: () -> Unit,
+    onOpenSheet: (MainSheet) -> Unit
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
@@ -36,8 +34,6 @@ fun TodayPage(
     ) { from, to ->
         viewModel.moveTask(from.key, to.key, isForToday = true)
     }
-
-    var showNewTask by rememberSaveable { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -69,14 +65,15 @@ fun TodayPage(
                         task = task,
                         index = index,
                         isForToday = true,
-                        viewModel = viewModel
+                        viewModel = viewModel,
+                        onEdit = { onOpenSheet(MainSheet.EditTask(task.id)) }
                     )
                 }
             }
         }
 
         TodayHeader(
-            onNewTask = { showNewTask = true },
+            onNewTask = { onOpenSheet(MainSheet.NewTask(isForToday = true)) },
             onOpenSettings = onOpenSettings
         )
 
@@ -84,12 +81,5 @@ fun TodayPage(
             onPlanTomorrow = onNavigateToTomorrow,
             modifier = Modifier.align(Alignment.BottomCenter)
         )
-    }
-
-    if (showNewTask) {
-        NewTaskBottomSheet(
-            isForToday = true,
-            onDismiss = { showNewTask = false },
-            onSave = { viewModel.addTask(it, isForToday = true) })
     }
 }

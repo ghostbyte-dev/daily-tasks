@@ -1,7 +1,7 @@
 package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,9 +13,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.daniebeler.dailytasks.utils.imeAwareInsets
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 
@@ -27,38 +31,45 @@ fun MyMainScreen(
 
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState { 2 }
+    var sheet by rememberSaveable(stateSaver = MainSheet.Saver) { mutableStateOf(null) }
 
-    Scaffold(
-        // The pages draw behind the status and navigation bar themselves
-        contentWindowInsets = ScaffoldDefaults.contentWindowInsets
-            .only(WindowInsetsSides.Horizontal),
-        content = { paddingValues ->
-        Column(
-            Modifier
-                .padding(paddingValues)
-                .consumeWindowInsets(paddingValues)
-                .fillMaxSize()
-                .imeAwareInsets()
-        ) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            // Screen readers shouldn't reach the pages behind an open sheet
+            modifier = if (sheet != null) Modifier.clearAndSetSemantics {} else Modifier,
+            // The pages draw behind the status and navigation bar themselves
+            contentWindowInsets = ScaffoldDefaults.contentWindowInsets
+                .only(WindowInsetsSides.Horizontal)
+        ) { paddingValues ->
             HorizontalPager(
                 state = pagerState,
                 beyondViewportPageCount = 1,
                 modifier = Modifier
-                    .weight(1f)
+                    .padding(paddingValues)
+                    .consumeWindowInsets(paddingValues)
+                    .fillMaxSize()
                     .background(MaterialTheme.colorScheme.background)
             ) { tabIndex ->
                 when (tabIndex) {
                     0 -> TodayPage(
                         viewModel,
                         onNavigateToTomorrow = { scope.launch { pagerState.animateScrollToPage(1) } },
-                        onOpenSettings = onOpenSettings)
+                        onOpenSettings = onOpenSettings,
+                        onOpenSheet = { sheet = it }
+                    )
 
                     1 -> TomorrowPage(
                         viewModel,
                         onNavigateToToday = { scope.launch { pagerState.animateScrollToPage(0) } },
-                        onOpenSettings = onOpenSettings)
+                        onOpenSettings = onOpenSettings,
+                        onOpenSheet = { sheet = it }
+                    )
                 }
             }
         }
-    })
+
+        sheet?.let {
+            MainSheetContent(sheet = it, viewModel = viewModel, onDismiss = { sheet = null })
+        }
+    }
 }

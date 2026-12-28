@@ -15,10 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
@@ -42,10 +38,12 @@ internal fun intervalLabel(intervalDays: Int): String =
     else stringResource(Res.string.every_n_days, intervalDays)
 
 @Composable
-fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifier) {
+fun RoutinesSection(
+    viewModel: MainScreenViewModel,
+    onOpenSheet: (MainSheet) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val routines by viewModel.routines
-    var editing by remember { mutableStateOf<Routine?>(null) }
-    var showNew by rememberSaveable { mutableStateOf(false) }
 
     OutlinedPanel(modifier = modifier) {
         Column(modifier = Modifier.padding(vertical = 8.dp)) {
@@ -64,7 +62,7 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
                         .weight(1f)
                         .semantics { heading() }
                 )
-                TextButton(onClick = { showNew = true }) {
+                TextButton(onClick = { onOpenSheet(MainSheet.NewRoutine) }) {
                     Icon(
                         painter = painterResource(Res.drawable.ic_plus),
                         contentDescription = null,
@@ -88,26 +86,12 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
                 if (index > 0) {
                     ListDivider()
                 }
-                RoutineRow(routine = routine, onClick = { editing = routine })
+                RoutineRow(
+                    routine = routine,
+                    onClick = { onOpenSheet(MainSheet.EditRoutine(routine.id)) }
+                )
             }
         }
-    }
-
-    if (showNew) {
-        RoutineBottomSheet(
-            onDismiss = { showNew = false },
-            onSave = { name, interval -> viewModel.addRoutine(name, interval) }
-        )
-    }
-
-    editing?.let { routine ->
-        RoutineBottomSheet(
-            initialName = routine.name,
-            initialInterval = routine.intervalDays,
-            onDismiss = { editing = null },
-            onSave = { name, interval -> viewModel.updateRoutine(routine.id, name, interval) },
-            onDelete = { viewModel.deleteRoutine(routine.id) }
-        )
     }
 }
 

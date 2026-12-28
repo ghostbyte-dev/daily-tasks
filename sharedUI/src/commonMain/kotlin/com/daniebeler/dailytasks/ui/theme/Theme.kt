@@ -5,7 +5,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import com.daniebeler.dailytasks.settings.ThemeMode
 
 private val DarkColorScheme = darkColorScheme(
     primary = Color.White,
@@ -35,17 +38,29 @@ private val LightColorScheme = lightColorScheme(
     onSurface = Color.Black,
 )
 
+/** Whether the app is shown dark, which can differ from the system theme. */
+val LocalDarkTheme = staticCompositionLocalOf { false }
+
 @Composable
 fun DailyTasksTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit
 ) {
+    val darkTheme = when (themeMode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    SystemAppearance(themeMode, darkTheme)
+
     val colorScheme = dynamicColorScheme(darkTheme)
         ?: if (darkTheme) DarkColorScheme else LightColorScheme
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = appTypography(),
-        content = content
-    )
+    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = appTypography(),
+            content = content
+        )
+    }
 }

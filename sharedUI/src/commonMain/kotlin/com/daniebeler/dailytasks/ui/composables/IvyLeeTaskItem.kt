@@ -1,6 +1,5 @@
 package com.daniebeler.dailytasks.ui.composables
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -8,6 +7,7 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import com.daniebeler.dailytasks.ui.theme.LocalDarkTheme
 
 @Composable
 fun IvyLeeTaskItem(
@@ -18,7 +18,7 @@ fun IvyLeeTaskItem(
     isCompleted: Boolean,
     completeItem: () -> Unit
 ) {
-    val completedColor = if (isSystemInDarkTheme()) Color(0xFF2E5E33) else Color(0xFFC8E6C9)
+    val completedColor = if (LocalDarkTheme.current) Color(0xFF2E5E33) else Color(0xFFC8E6C9)
     val containerColor =
         if (isCompleted) completedColor else MaterialTheme.colorScheme.surfaceContainer
 

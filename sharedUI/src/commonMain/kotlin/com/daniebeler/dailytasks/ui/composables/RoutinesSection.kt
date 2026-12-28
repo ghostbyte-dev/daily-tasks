@@ -27,7 +27,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.db.Routine
-import com.daniebeler.dailytasks.db.intervalLabel
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.every_day
+import com.daniebeler.dailytasks.resources.every_n_days
+import com.daniebeler.dailytasks.resources.new_routine
+import com.daniebeler.dailytasks.resources.routines
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+internal fun intervalLabel(intervalDays: Int): String =
+    if (intervalDays == 1) stringResource(Res.string.every_day)
+    else stringResource(Res.string.every_n_days, intervalDays)
 
 @Composable
 fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifier) {
@@ -40,7 +50,7 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         Text(
-            "Routines",
+            stringResource(Res.string.routines),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
         )
@@ -55,7 +65,7 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
                 ),
                 leadingContent = { Icon(Icons.Rounded.Repeat, contentDescription = null) },
                 headlineContent = { Text(routine.name) },
-                supportingContent = { Text(routine.intervalLabel()) }
+                supportingContent = { Text(intervalLabel(routine.intervalDays)) }
             )
         }
 
@@ -65,7 +75,7 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
                 contentDescription = null,
                 modifier = Modifier.size(ButtonDefaults.IconSize)
             )
-            Text("New routine", modifier = Modifier.padding(start = ButtonDefaults.IconSpacing))
+            Text(stringResource(Res.string.new_routine), modifier = Modifier.padding(start = ButtonDefaults.IconSpacing))
         }
     }
 

@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun MyMainScreen(
+    onOpenSettings: () -> Unit,
     viewModel: MainScreenViewModel = metroViewModel()
 ) {
 
@@ -42,11 +43,13 @@ fun MyMainScreen(
                 when (tabIndex) {
                     0 -> TodayPage(
                         viewModel,
-                        onNavigateToTomorrow = { scope.launch { pagerState.animateScrollToPage(1) } })
+                        onNavigateToTomorrow = { scope.launch { pagerState.animateScrollToPage(1) } },
+                        onOpenSettings = onOpenSettings)
 
                     1 -> TomorrowPage(
                         viewModel,
-                        onNavigateToToday = { scope.launch { pagerState.animateScrollToPage(0) } })
+                        onNavigateToToday = { scope.launch { pagerState.animateScrollToPage(0) } },
+                        onOpenSettings = onOpenSettings)
                 }
             }
         }

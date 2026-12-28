@@ -18,6 +18,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.progress_all_done
+import com.daniebeler.dailytasks.resources.progress_count
+import com.daniebeler.dailytasks.resources.progress_good_start
+import com.daniebeler.dailytasks.resources.progress_halfway
+import com.daniebeler.dailytasks.resources.progress_start
+import org.jetbrains.compose.resources.stringResource
 
 @Composable
 fun TodayProgress(done: Int, total: Int, modifier: Modifier = Modifier) {
@@ -26,10 +33,10 @@ fun TodayProgress(done: Int, total: Int, modifier: Modifier = Modifier) {
         label = "progress"
     )
     val message = when {
-        done == total -> "All done. Enjoy the rest of your day!"
-        done == 0 -> "Start with the first task. One at a time."
-        progress >= 0.5f -> "More than halfway there!"
-        else -> "Good start, keep going."
+        done == total -> stringResource(Res.string.progress_all_done)
+        done == 0 -> stringResource(Res.string.progress_start)
+        progress >= 0.5f -> stringResource(Res.string.progress_halfway)
+        else -> stringResource(Res.string.progress_good_start)
     }
 
     Column(
@@ -44,7 +51,7 @@ fun TodayProgress(done: Int, total: Int, modifier: Modifier = Modifier) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("$done of $total done", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(Res.string.progress_count, done, total), style = MaterialTheme.typography.titleMedium)
             Text("${(progress * 100).toInt()}%", style = MaterialTheme.typography.titleMedium)
         }
         LinearProgressIndicator(

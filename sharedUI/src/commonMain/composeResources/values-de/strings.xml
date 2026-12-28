@@ -3,8 +3,36 @@
     <string name="tomorrow">Morgen</string>
     <string name="today">Heute</string>
     <string name="save">Speichern</string>
+    <string name="settings">Einstellungen</string>
+    <string name="theme">Design</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="back">Zurück</string>
     <string name="new_task_for_today">Neue Aufgabe für heute:</string>
     <string name="new_task_for_tomorrow">Neue Aufgabe für morgen:</string>
+    <string name="plan_tomorrow">Morgen planen</string>
+    <string name="new_task">Neue Aufgabe</string>
+    <string name="nothing_planned">Noch nichts geplant. Füge deine wichtigsten Aufgaben für heute hinzu.</string>
+    <string name="progress_all_done">Alles erledigt. Genieß den Rest des Tages!</string>
+    <string name="progress_start">Beginne mit der ersten Aufgabe. Eine nach der anderen.</string>
+    <string name="progress_halfway">Mehr als die Hälfte ist geschafft!</string>
+    <string name="progress_good_start">Guter Anfang, weiter so.</string>
+    <string name="progress_count">%1$d von %2$d erledigt</string>
+    <string name="edit_task">Aufgabe bearbeiten</string>
+    <string name="task">Aufgabe</string>
+    <string name="delete">Löschen</string>
+    <string name="routines">Routinen</string>
+    <string name="routine">Routine</string>
+    <string name="new_routine">Neue Routine</string>
+    <string name="edit_routine">Routine bearbeiten</string>
+    <string name="daily">Täglich</string>
+    <string name="weekly">Wöchentlich</string>
+    <string name="every_day">Jeden Tag</string>
+    <string name="every_n_days">Alle %1$d Tage</string>
+    <string name="decrease">Verringern</string>
+    <string name="increase">Erhöhen</string>
+    <string name="language">Sprache</string>
+    <string name="system_default">System</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

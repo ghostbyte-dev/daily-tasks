@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -32,12 +31,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.new_task
+import org.jetbrains.compose.resources.stringResource
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
 fun TomorrowPage(
     viewModel: MainScreenViewModel,
     onNavigateToToday: () -> Unit,
+    onOpenSettings: () -> Unit,
 ) {
     val lazyListState = rememberLazyListState()
     val tasks by viewModel.listTomorrow
@@ -66,12 +69,13 @@ fun TomorrowPage(
     }
 
     Column(modifier = Modifier.padding(top = 12.dp, start = 8.dp, end = 8.dp)) {
-        TomorrowHeader(onNavigate = onNavigateToToday)
+        TomorrowHeader(onOpenSettings = onOpenSettings)
 
         LazyColumn(
             state = lazyListState,
             modifier = Modifier
-                .fillMaxSize(),
+                .weight(1f)
+                .fillMaxWidth(),
             contentPadding = PaddingValues(top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -111,11 +115,18 @@ fun TomorrowPage(
                             modifier = Modifier.size(ButtonDefaults.iconSizeFor(size))
                         )
                         Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
-                        Text(text = "New Task", style = ButtonDefaults.textStyleFor(size))
+                        Text(text = stringResource(Res.string.new_task), style = ButtonDefaults.textStyleFor(size))
                     }
                 }
             }
         }
+
+        BackToTodayButton(
+            onClick = onNavigateToToday,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(vertical = 8.dp)
+        )
     }
 
     if (showNewTask) {

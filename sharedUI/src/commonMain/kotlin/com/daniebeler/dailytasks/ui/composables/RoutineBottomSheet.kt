@@ -30,6 +30,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.daily
+import com.daniebeler.dailytasks.resources.decrease
+import com.daniebeler.dailytasks.resources.delete
+import com.daniebeler.dailytasks.resources.edit_routine
+import com.daniebeler.dailytasks.resources.increase
+import com.daniebeler.dailytasks.resources.new_routine
+import com.daniebeler.dailytasks.resources.routine
+import com.daniebeler.dailytasks.resources.save
+import com.daniebeler.dailytasks.resources.weekly
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,14 +63,14 @@ fun RoutineBottomSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                if (onDelete == null) "New routine" else "Edit routine",
+                if (onDelete == null) stringResource(Res.string.new_routine) else stringResource(Res.string.edit_routine),
                 style = MaterialTheme.typography.titleLarge
             )
 
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Routine") },
+                label = { Text(stringResource(Res.string.routine)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -68,11 +79,11 @@ fun RoutineBottomSheet(
                 FilterChip(
                     selected = interval == 1,
                     onClick = { interval = 1 },
-                    label = { Text("Daily") })
+                    label = { Text(stringResource(Res.string.daily)) })
                 FilterChip(
                     selected = interval == 7,
                     onClick = { interval = 7 },
-                    label = { Text("Weekly") })
+                    label = { Text(stringResource(Res.string.weekly)) })
             }
 
             Row(
@@ -81,18 +92,18 @@ fun RoutineBottomSheet(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    if (interval == 1) "Every day" else "Every $interval days",
+                    intervalLabel(interval),
                     style = MaterialTheme.typography.bodyLarge
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(
                         onClick = { interval = (interval - 1).coerceAtLeast(1) },
                         enabled = interval > 1
-                    ) { Icon(Icons.Rounded.Remove, "Decrease") }
+                    ) { Icon(Icons.Rounded.Remove, stringResource(Res.string.decrease)) }
                     IconButton(
                         onClick = {
                             interval = (interval + 1).coerceAtMost(365)
-                        }) { Icon(Icons.Rounded.Add, "Increase") }
+                        }) { Icon(Icons.Rounded.Add, stringResource(Res.string.increase)) }
                 }
             }
 
@@ -115,7 +126,7 @@ fun RoutineBottomSheet(
                             modifier = Modifier.size(ButtonDefaults.IconSize)
                         )
                         Text(
-                            "Delete",
+                            stringResource(Res.string.delete),
                             modifier = Modifier.padding(start = ButtonDefaults.IconSpacing)
                         )
                     }
@@ -125,7 +136,7 @@ fun RoutineBottomSheet(
                         onSave(name.trim(), interval)
                         onDismiss()
                     }, enabled = name.isNotBlank(), modifier = Modifier.weight(1f)
-                ) { Text("Save") }
+                ) { Text(stringResource(Res.string.save)) }
             }
         }
     }

@@ -41,6 +41,7 @@ kotlin {
             implementation(libs.compose.material.icons.extended)
             implementation(libs.compose.components.resources)
             implementation(libs.lifecycle.viewmodel.compose)
+            implementation(libs.navigationevent.compose)
 
             implementation(libs.kotlinx.coroutines.core)
             implementation(libs.kotlinx.datetime)

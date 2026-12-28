@@ -1,20 +1,15 @@
 package com.daniebeler.dailytasks.ui.composables
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -25,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.day_names
 import com.daniebeler.dailytasks.resources.month_names
+import com.daniebeler.dailytasks.resources.settings
 import com.daniebeler.dailytasks.resources.today
 import com.daniebeler.dailytasks.resources.tomorrow
 import com.daniebeler.dailytasks.utils.today
@@ -36,25 +32,21 @@ import kotlinx.datetime.format.Padding
 import kotlinx.datetime.format.char
 
 @Composable
-fun TodayHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
+fun TodayHeader(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
     DayHeader(
         title = stringResource(Res.string.today),
         date = today(),
-        navLabel = "Plan tomorrow",
-        navForward = true,
-        onNavigate = onNavigate,
+        onOpenSettings = onOpenSettings,
         modifier = modifier
     )
 }
 
 @Composable
-fun TomorrowHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
+fun TomorrowHeader(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
     DayHeader(
         title = stringResource(Res.string.tomorrow),
         date = tomorrow(),
-        navLabel = "Today",
-        navForward = false,
-        onNavigate = onNavigate,
+        onOpenSettings = onOpenSettings,
         modifier = modifier
     )
 }
@@ -63,9 +55,7 @@ fun TomorrowHeader(onNavigate: () -> Unit, modifier: Modifier = Modifier) {
 private fun DayHeader(
     title: String,
     date: LocalDate,
-    navLabel: String,
-    navForward: Boolean,
-    onNavigate: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val dayNames = stringArrayResource(Res.array.day_names)
@@ -85,10 +75,9 @@ private fun DayHeader(
         modifier = modifier
             .fillMaxWidth()
             .padding(bottom = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.headlineLarge
@@ -101,24 +90,11 @@ private fun DayHeader(
             )
         }
 
-        TextButton(onClick = onNavigate) {
-            if (!navForward) {
-                Icon(
-                    Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = null,
-                    modifier = Modifier.size(ButtonDefaults.IconSize)
-                )
-                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-            }
-            Text(navLabel, style = MaterialTheme.typography.labelLarge)
-            if (navForward) {
-                Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                Icon(
-                    Icons.AutoMirrored.Rounded.ArrowForward,
-                    contentDescription = null,
-                    modifier = Modifier.size(ButtonDefaults.IconSize)
-                )
-            }
+        IconButton(onClick = onOpenSettings) {
+            Icon(
+                Icons.Rounded.Settings,
+                contentDescription = stringResource(Res.string.settings)
+            )
         }
     }
 }

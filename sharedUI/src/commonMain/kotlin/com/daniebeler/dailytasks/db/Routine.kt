@@ -20,9 +20,6 @@ data class Routine(
 fun Routine.isDueOn(day: Long): Boolean =
     day >= startDate && (day - startDate) % intervalDays == 0L
 
-fun Routine.intervalLabel(): String =
-    if (intervalDays == 1) "Every day" else "Every $intervalDays days"
-
 @Dao
 interface RoutineDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

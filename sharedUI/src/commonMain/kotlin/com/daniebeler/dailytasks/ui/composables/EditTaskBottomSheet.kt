@@ -24,6 +24,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.delete
+import com.daniebeler.dailytasks.resources.edit_task
+import com.daniebeler.dailytasks.resources.save
+import com.daniebeler.dailytasks.resources.task
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -43,12 +49,12 @@ fun EditTaskBottomSheet(
                 .padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Edit task", style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(Res.string.edit_task), style = MaterialTheme.typography.titleLarge)
 
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Task") },
+                label = { Text(stringResource(Res.string.task)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -72,7 +78,7 @@ fun EditTaskBottomSheet(
                         contentDescription = null,
                         modifier = Modifier.size(ButtonDefaults.IconSize)
                     )
-                    Text("Delete", modifier = Modifier.padding(start = ButtonDefaults.IconSpacing))
+                    Text(stringResource(Res.string.delete), modifier = Modifier.padding(start = ButtonDefaults.IconSpacing))
                 }
 
                 Button(
@@ -83,7 +89,7 @@ fun EditTaskBottomSheet(
                     enabled = name.isNotBlank(),
                     modifier = Modifier.weight(1f)
                 ) {
-                    Text("Save")
+                    Text(stringResource(Res.string.save))
                 }
             }
         }

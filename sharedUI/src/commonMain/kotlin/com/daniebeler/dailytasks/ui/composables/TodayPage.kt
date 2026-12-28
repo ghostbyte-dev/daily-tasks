@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,11 +26,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.new_task
+import com.daniebeler.dailytasks.resources.nothing_planned
+import org.jetbrains.compose.resources.stringResource
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
 fun TodayPage(
-    viewModel: MainScreenViewModel, onNavigateToTomorrow: () -> Unit
+    viewModel: MainScreenViewModel,
+    onNavigateToTomorrow: () -> Unit,
+    onOpenSettings: () -> Unit
 ) {
     val lazyListState = rememberLazyListState()
     val tasks by viewModel.listToday
@@ -45,11 +50,13 @@ fun TodayPage(
     var showNewTask by rememberSaveable { mutableStateOf(false) }
 
     Column(modifier = Modifier.padding(top = 12.dp, start = 8.dp, end = 8.dp)) {
-        TodayHeader(onNavigate = onNavigateToTomorrow)
+        TodayHeader(onOpenSettings = onOpenSettings)
 
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
             contentPadding = PaddingValues(top = 12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
@@ -72,7 +79,7 @@ fun TodayPage(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = "Nothing planned yet. Add your most important tasks for today.",
+                            text = stringResource(Res.string.nothing_planned),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -105,11 +112,18 @@ fun TodayPage(
                             modifier = Modifier.size(ButtonDefaults.IconSize)
                         )
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        Text("New Task")
+                        Text(stringResource(Res.string.new_task))
                     }
                 }
             }
         }
+
+        PlanTomorrowButton(
+            onClick = onNavigateToTomorrow,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .padding(vertical = 8.dp)
+        )
     }
 
     if (showNewTask) {

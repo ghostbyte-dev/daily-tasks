@@ -2,8 +2,36 @@
     <string name="tomorrow">Tomorrow</string>
     <string name="today">Today</string>
     <string name="save">Save</string>
+    <string name="settings">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="back">Back</string>
     <string name="new_task_for_today">New task for today:</string>
     <string name="new_task_for_tomorrow">New task for tomorrow:</string>
+    <string name="plan_tomorrow">Plan tomorrow</string>
+    <string name="new_task">New Task</string>
+    <string name="nothing_planned">Nothing planned yet. Add your most important tasks for today.</string>
+    <string name="progress_all_done">All done. Enjoy the rest of your day!</string>
+    <string name="progress_start">Start with the first task. One at a time.</string>
+    <string name="progress_halfway">More than halfway there!</string>
+    <string name="progress_good_start">Good start, keep going.</string>
+    <string name="progress_count">%1$d of %2$d done</string>
+    <string name="edit_task">Edit task</string>
+    <string name="task">Task</string>
+    <string name="delete">Delete</string>
+    <string name="routines">Routines</string>
+    <string name="routine">Routine</string>
+    <string name="new_routine">New routine</string>
+    <string name="edit_routine">Edit routine</string>
+    <string name="daily">Daily</string>
+    <string name="weekly">Weekly</string>
+    <string name="every_day">Every day</string>
+    <string name="every_n_days">Every %1$d days</string>
+    <string name="decrease">Decrease</string>
+    <string name="increase">Increase</string>
+    <string name="language">Language</string>
+    <string name="system_default">System</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

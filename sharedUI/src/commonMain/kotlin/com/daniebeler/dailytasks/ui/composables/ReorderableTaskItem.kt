@@ -1,5 +1,6 @@
 package com.daniebeler.dailytasks.ui.composables
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.material3.Surface
@@ -9,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
@@ -21,7 +23,6 @@ fun LazyItemScope.ReorderableTaskItem(
     reorderableState: ReorderableLazyListState,
     task: Task,
     index: Int,
-    count: Int,
     isForToday: Boolean,
     viewModel: MainScreenViewModel
 ) {
@@ -30,22 +31,26 @@ fun LazyItemScope.ReorderableTaskItem(
     val haptic = LocalHapticFeedback.current
 
     ReorderableItem(reorderableState, key = task.id) { isDragging ->
-        Surface(
-            tonalElevation = if (isDragging) 4.dp else 0.dp,
-            shadowElevation = if (isDragging) 8.dp else 0.dp,
-            modifier = Modifier
-                .fillMaxWidth()
-                .longPressDraggableHandle(
-                    onDragStarted = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
-                    onDragStopped = { viewModel.saveOrder(isForToday) })
-        ) {
-            IvyLeeTaskItem(
-                index = index,
-                count = count,
-                name = task.name,
-                onClick = { showEdit = true },
-                isCompleted = task.isCompleted,
-                completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
+        Column {
+            if (index > 0) {
+                // Stays in the layout while dragging, so that the row keeps its height
+                ListDivider(Modifier.alpha(if (isDragging) 0f else 1f))
+            }
+            Surface(
+                tonalElevation = if (isDragging) 4.dp else 0.dp,
+                shadowElevation = if (isDragging) 8.dp else 0.dp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .longPressDraggableHandle(
+                        onDragStarted = { haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
+                        onDragStopped = { viewModel.saveOrder(isForToday) })
+            ) {
+                IvyLeeTaskItem(
+                    name = task.name,
+                    isCompleted = task.isCompleted,
+                    onClick = { showEdit = true },
+                    completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
+            }
         }
     }
 

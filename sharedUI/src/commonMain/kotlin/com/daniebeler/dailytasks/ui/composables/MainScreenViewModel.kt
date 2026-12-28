@@ -125,11 +125,18 @@ class MainScreenViewModel(
         }
     }
 
-    /** In-memory only. Call from the reorder callback on every move. */
-    fun moveTask(from: Int, to: Int, isForToday: Boolean) {
+    /**
+     * In-memory only. Call from the reorder callback on every move.
+     *
+     * Moves a task to the position of another one. Takes the keys of the list items, as their
+     * indices also count items that aren't tasks. Does nothing if one of them isn't a task.
+     */
+    fun moveTask(fromKey: Any, toKey: Any, isForToday: Boolean) {
         val list = listFor(isForToday)
         val current = list.value.toMutableList()
-        if (from !in current.indices || to !in current.indices) return
+        val from = current.indexOfFirst { it.id == fromKey }
+        val to = current.indexOfFirst { it.id == toKey }
+        if (from == -1 || to == -1) return
         current.add(to, current.removeAt(from))
         list.value = current.mapIndexed { i, t -> t.copy(orderNumber = i) }
     }

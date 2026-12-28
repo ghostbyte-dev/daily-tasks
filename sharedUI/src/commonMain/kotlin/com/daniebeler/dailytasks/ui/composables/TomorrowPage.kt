@@ -1,14 +1,11 @@
 package com.daniebeler.dailytasks.ui.composables
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -43,9 +40,12 @@ fun TomorrowPage(
     onOpenSettings: () -> Unit,
 ) {
     val lazyListState = rememberLazyListState()
+    val pagePadding = pagePadding()
     val tasks by viewModel.listTomorrow
-    val reorderableState = rememberReorderableLazyListState(lazyListState) { from, to ->
-        viewModel.moveTask(from.index, to.index, isForToday = false)
+    val reorderableState = rememberReorderableLazyListState(
+        lazyListState, scrollThresholdPadding = pagePadding
+    ) { from, to ->
+        viewModel.moveTask(from.key, to.key, isForToday = false)
     }
 
     var showNewTask by rememberSaveable { mutableStateOf(false) }
@@ -61,23 +61,19 @@ fun TomorrowPage(
                 0.dp
             } else {
                 with(density) {
-                    (info.viewportEndOffset - (previous.offset + previous.size)).coerceAtLeast(0)
+                    (info.viewportEndOffset - info.afterContentPadding - (previous.offset + previous.size))
+                        .coerceAtLeast(0)
                         .toDp()
                 }
             }
         }
     }
 
-    Column(modifier = Modifier.padding(top = 12.dp, start = 8.dp, end = 8.dp)) {
-        TomorrowHeader(onOpenSettings = onOpenSettings)
-
+    Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = lazyListState,
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = PaddingValues(top = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = pagePadding,
         ) {
             item {
                 RoutinesSection(viewModel = viewModel)
@@ -89,7 +85,6 @@ fun TomorrowPage(
                     reorderableState = reorderableState,
                     task = task,
                     index = index,
-                    count = tasks.size,
                     isForToday = false,
                     viewModel = viewModel
                 )
@@ -121,11 +116,11 @@ fun TomorrowPage(
             }
         }
 
-        BackToTodayButton(
+        TomorrowHeader(onOpenSettings = onOpenSettings)
+
+        TomorrowFooter(
             onClick = onNavigateToToday,
-            modifier = Modifier
-                .align(Alignment.CenterHorizontally)
-                .padding(vertical = 8.dp)
+            modifier = Modifier.align(Alignment.BottomCenter)
         )
     }
 

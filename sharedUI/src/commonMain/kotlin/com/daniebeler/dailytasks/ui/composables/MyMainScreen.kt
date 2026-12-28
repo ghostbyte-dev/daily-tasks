@@ -2,13 +2,16 @@ package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -25,7 +28,11 @@ fun MyMainScreen(
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState { 2 }
 
-    Scaffold(content = { paddingValues ->
+    Scaffold(
+        // The pages draw behind the status and navigation bar themselves
+        contentWindowInsets = ScaffoldDefaults.contentWindowInsets
+            .only(WindowInsetsSides.Horizontal),
+        content = { paddingValues ->
         Column(
             Modifier
                 .padding(paddingValues)

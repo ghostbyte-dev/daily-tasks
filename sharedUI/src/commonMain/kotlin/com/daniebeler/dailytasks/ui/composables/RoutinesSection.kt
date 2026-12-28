@@ -1,7 +1,6 @@
 package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -23,7 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.resources.Res
@@ -45,22 +44,25 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
     var showNew by rememberSaveable { mutableStateOf(false) }
 
     Column(
-        modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
+        modifier = modifier.fillMaxWidth()
     ) {
         Text(
             stringResource(Res.string.routines),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
         )
 
-        routines.forEach { routine ->
+        routines.forEachIndexed { index, routine ->
+            if (index > 0) {
+                ListDivider()
+            }
             ListItem(
                 modifier = Modifier
-                    .clip(MaterialTheme.shapes.medium)
-                    .clickable { editing = routine },
+                    .clickable { editing = routine }
+                    // Together with the padding of the ListItem, this lines up with the tasks
+                    .padding(horizontal = 4.dp),
                 colors = ListItemDefaults.colors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                    containerColor = Color.Transparent
                 ),
                 leadingContent = { Icon(Icons.Rounded.Repeat, contentDescription = null) },
                 headlineContent = { Text(routine.name) },
@@ -68,7 +70,10 @@ fun RoutinesSection(viewModel: MainScreenViewModel, modifier: Modifier = Modifie
             )
         }
 
-        TextButton(onClick = { showNew = true }) {
+        TextButton(
+            onClick = { showNew = true },
+            modifier = Modifier.padding(horizontal = 8.dp)
+        ) {
             Icon(
                 Icons.Rounded.Add,
                 contentDescription = null,

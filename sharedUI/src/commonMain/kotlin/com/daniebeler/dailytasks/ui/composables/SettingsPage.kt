@@ -24,12 +24,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.back
+import com.daniebeler.dailytasks.resources.colors
+import com.daniebeler.dailytasks.resources.colors_material
+import com.daniebeler.dailytasks.resources.colors_neutral
+import com.daniebeler.dailytasks.resources.colors_pink
 import com.daniebeler.dailytasks.resources.language
 import com.daniebeler.dailytasks.resources.settings
 import com.daniebeler.dailytasks.resources.system_default
 import com.daniebeler.dailytasks.resources.theme
 import com.daniebeler.dailytasks.resources.theme_dark
 import com.daniebeler.dailytasks.resources.theme_light
+import com.daniebeler.dailytasks.settings.AppColors
 import com.daniebeler.dailytasks.settings.AppLanguage
 import com.daniebeler.dailytasks.settings.ThemeMode
 import org.jetbrains.compose.resources.stringResource
@@ -39,6 +44,8 @@ import org.jetbrains.compose.resources.stringResource
 fun SettingsPage(
     themeMode: ThemeMode,
     onSelectThemeMode: (ThemeMode) -> Unit,
+    colors: AppColors,
+    onSelectColors: (AppColors) -> Unit,
     language: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
     onBack: () -> Unit
@@ -78,6 +85,20 @@ fun SettingsPage(
                     }
                 },
                 onSelect = onSelectThemeMode
+            )
+
+            ChoiceSetting(
+                title = stringResource(Res.string.colors),
+                options = AppColors.entries,
+                selected = colors,
+                label = { option ->
+                    when (option) {
+                        AppColors.MATERIAL -> stringResource(Res.string.colors_material)
+                        AppColors.NEUTRAL -> stringResource(Res.string.colors_neutral)
+                        AppColors.PINK -> stringResource(Res.string.colors_pink)
+                    }
+                },
+                onSelect = onSelectColors
             )
 
             ChoiceSetting(
@@ -122,9 +143,11 @@ private fun <T> ChoiceSetting(
                 SegmentedButton(
                     selected = option == selected,
                     onClick = { onSelect(option) },
-                    shape = SegmentedButtonDefaults.itemShape(index, options.size)
+                    shape = SegmentedButtonDefaults.itemShape(index, options.size),
+                    // No check mark, so that the options fit next to each other
+                    icon = {}
                 ) {
-                    Text(label(option))
+                    Text(label(option), maxLines = 1)
                 }
             }
         }

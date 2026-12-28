@@ -16,7 +16,10 @@ fun App(viewModelFactory: MetroViewModelFactory) {
         val settingsViewModel: SettingsViewModel = metroViewModel()
 
         AppLocale(language = settingsViewModel.language) {
-            DailyTasksTheme(themeMode = settingsViewModel.themeMode) {
+            DailyTasksTheme(
+                themeMode = settingsViewModel.themeMode,
+                colors = settingsViewModel.colors
+            ) {
                 AppNavigation(settingsViewModel)
             }
         }

@@ -4,10 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,7 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.day_names
 import com.daniebeler.dailytasks.resources.month_names
-import com.daniebeler.dailytasks.resources.settings
 import com.daniebeler.dailytasks.resources.today
 import com.daniebeler.dailytasks.resources.tomorrow
 import com.daniebeler.dailytasks.utils.today
@@ -90,11 +85,6 @@ private fun DayHeader(
             )
         }
 
-        IconButton(onClick = onOpenSettings) {
-            Icon(
-                Icons.Rounded.Settings,
-                contentDescription = stringResource(Res.string.settings)
-            )
-        }
+        SettingsButton(onClick = onOpenSettings)
     }
 }

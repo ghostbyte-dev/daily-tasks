@@ -31,6 +31,10 @@
     <string name="every_n_days">Alle %1$d Tage</string>
     <string name="decrease">Verringern</string>
     <string name="increase">Erhöhen</string>
+    <string name="colors">Farben</string>
+    <string name="colors_material">Material</string>
+    <string name="colors_neutral">Neutral</string>
+    <string name="colors_pink">Pink</string>
     <string name="language">Sprache</string>
     <string name="system_default">System</string>
     <string-array name="day_names">

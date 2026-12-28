@@ -35,7 +35,9 @@ fun IvyLeeTaskItem(
         content = {
             Text(
                 text = name,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                // The variant color is hard to read on the dark green
+                color = if (isCompleted) MaterialTheme.colorScheme.onSurface
+                else MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.titleMedium
             )
         },

@@ -29,6 +29,8 @@ fun AppNavigation(settingsViewModel: SettingsViewModel) {
                 SettingsPage(
                     themeMode = settingsViewModel.themeMode,
                     onSelectThemeMode = settingsViewModel::selectThemeMode,
+                    colors = settingsViewModel.colors,
+                    onSelectColors = settingsViewModel::selectColors,
                     language = settingsViewModel.language,
                     onSelectLanguage = settingsViewModel::selectLanguage,
                     onBack = { showSettings = false }

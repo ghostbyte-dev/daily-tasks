@@ -30,6 +30,10 @@
     <string name="every_n_days">Every %1$d days</string>
     <string name="decrease">Decrease</string>
     <string name="increase">Increase</string>
+    <string name="colors">Colors</string>
+    <string name="colors_material">Material</string>
+    <string name="colors_neutral">Neutral</string>
+    <string name="colors_pink">Pink</string>
     <string name="language">Language</string>
     <string name="system_default">System</string>
     <string-array name="day_names">

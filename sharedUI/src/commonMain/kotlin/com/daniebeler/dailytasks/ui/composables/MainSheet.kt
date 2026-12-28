@@ -56,7 +56,10 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
                         initialName = task.name,
                         onDismiss = onDismiss,
                         onSave = { viewModel.updateTaskName(task.id, it) },
-                        onDelete = { viewModel.deleteTask(task.id) }
+                        onDelete = { viewModel.deleteTask(task.id) },
+                        onMoveToTomorrow = if (today.any { it.id == task.id }) {
+                            { name -> viewModel.moveToTomorrow(task.id, name) }
+                        } else null
                     )
                 }
             }

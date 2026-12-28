@@ -21,6 +21,7 @@
     <string name="progress_good_start">Guter Anfang, weiter so.</string>
     <string name="progress_count">%1$d von %2$d erledigt</string>
     <string name="edit_task">Aufgabe bearbeiten</string>
+    <string name="move_to_tomorrow">Auf morgen verschieben</string>
     <string name="task_placeholder">Was möchtest du erledigen?</string>
     <string name="delete">Löschen</string>
     <string name="routines">Routinen</string>

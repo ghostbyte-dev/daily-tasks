@@ -20,6 +20,7 @@
     <string name="progress_good_start">Good start, keep going.</string>
     <string name="progress_count">%1$d of %2$d done</string>
     <string name="edit_task">Edit task</string>
+    <string name="move_to_tomorrow">Move to tomorrow</string>
     <string name="task_placeholder">What do you want to get done?</string>
     <string name="delete">Delete</string>
     <string name="routines">Routines</string>

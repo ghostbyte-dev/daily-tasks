@@ -111,6 +111,24 @@ class MainScreenViewModel(
         }
     }
 
+    /** Moves a task of today to the end of tomorrow's list and names it [name]. */
+    fun moveToTomorrow(id: Long, name: String) {
+        val task = listToday.value.firstOrNull { it.id == id } ?: return
+        val moved = task.copy(
+            name = name,
+            date = tomorrow().toEpochDays(),
+            orderNumber = listTomorrow.value.size
+        )
+        // Close the gap in the order numbers
+        listToday.value = listToday.value.filter { it.id != id }
+            .mapIndexed { i, t -> t.copy(orderNumber = i) }
+        listTomorrow.value += moved
+        viewModelScope.launch {
+            taskRepository.storeTask(moved) // Replaces the stored task, as it has the same id
+        }
+        saveOrder(isForToday = true)
+    }
+
     fun deleteTask(id: Long) {
         listOf(listToday, listTomorrow).forEach { list ->
             val remaining = list.value.filter { it.id != id }

@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -42,6 +43,9 @@ import com.daniebeler.dailytasks.resources.save
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+
+/** Additional button of a [NameBottomSheet]. [onClick] gets the name and runs once the sheet is closed. */
+class SheetAction(val label: String, val icon: ImageVector, val onClick: (name: String) -> Unit)
 
 /**
  * Sheet to create or edit something with a name. [content] is shown below the name.
@@ -58,6 +62,7 @@ fun NameBottomSheet(
     initialName: String = "",
     onDelete: (() -> Unit)? = null,
     saveOnDone: Boolean = true,
+    action: SheetAction? = null,
     content: (@Composable () -> Unit)? = null
 ) {
     val colors = MaterialTheme.colorScheme
@@ -134,6 +139,24 @@ fun NameBottomSheet(
             )
 
             content?.invoke()
+
+            if (action != null) {
+                PillButton(
+                    onClick = {
+                        val trimmed = name.trim()
+                        close { action.onClick(trimmed) }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = name.isNotBlank()
+                ) {
+                    Text(action.label, style = MaterialTheme.typography.labelLarge)
+                    Icon(
+                        action.icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(ButtonDefaults.IconSize)
+                    )
+                }
+            }
 
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (onDelete != null) {

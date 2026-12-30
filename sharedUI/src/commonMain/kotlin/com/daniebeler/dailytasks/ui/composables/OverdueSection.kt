@@ -2,6 +2,7 @@ package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -92,6 +93,7 @@ fun OverdueSection(
                     }
                     OverdueRow(
                         task = task,
+                        isRoutine = viewModel.isRoutine(task),
                         daysAgo = (today.toEpochDays() - task.date).toInt(),
                         onClick = { onOpenSheet(MainSheet.EditTask(task.id)) },
                         onMoveToToday = { viewModel.moveToToday(task.id, task.name) },
@@ -118,6 +120,7 @@ fun OverdueSection(
 @Composable
 private fun OverdueRow(
     task: Task,
+    isRoutine: Boolean,
     daysAgo: Int,
     onClick: () -> Unit,
     onMoveToToday: () -> Unit,
@@ -140,12 +143,20 @@ private fun OverdueRow(
                 color = if (task.isCompleted) colors.onSurfaceVariant else colors.onSurface,
                 textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null
             )
-            Text(
-                text = if (daysAgo <= 1) stringResource(Res.string.yesterday)
-                else stringResource(Res.string.days_ago, daysAgo),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.onSurfaceVariant
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = if (daysAgo <= 1) stringResource(Res.string.yesterday)
+                    else stringResource(Res.string.days_ago, daysAgo),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.onSurfaceVariant
+                )
+                if (isRoutine) {
+                    RoutineIcon(Modifier.size(14.dp))
+                }
+            }
         }
         if (!task.isCompleted) {
             IconButton(onClick = onMoveToToday) {

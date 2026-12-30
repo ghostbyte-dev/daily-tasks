@@ -109,6 +109,10 @@ class MainScreenViewModel(
         }
     }
 
+    /** Whether [task] comes from a routine that still exists. */
+    fun isRoutine(task: Task): Boolean =
+        task.routineId != null && routines.value.any { it.id == task.routineId }
+
     private fun listFor(isForToday: Boolean): MutableState<List<Task>> =
         if (isForToday) listToday else listTomorrow
 

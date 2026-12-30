@@ -43,6 +43,7 @@ fun LazyItemScope.ReorderableTaskItem(
                 IvyLeeTaskItem(
                     name = task.name,
                     isCompleted = task.isCompleted,
+                    isRoutine = viewModel.isRoutine(task),
                     onClick = onEdit,
                     completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
             }

@@ -31,6 +31,7 @@
     <string name="show_less">Weniger anzeigen</string>
     <string name="task_placeholder">Was möchtest du erledigen?</string>
     <string name="delete">Löschen</string>
+    <string name="routine">Routine</string>
     <string name="routines">Routinen</string>
     <string name="routine_placeholder">Was möchtest du wiederholen?</string>
     <string name="new_routine">Neue Routine</string>

@@ -6,6 +6,138 @@
 	objectVersion = 77;
 	objects = {
 
+		DA11A5C50000000000000020 /* TodayWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TodayWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DA11A5C5000000000000002D /* Exceptions for "TodayWidget" */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DA11A5C50000000000000022 /* TodayWidget */;
+		};
+		DA11A5C50000000000000021 /* TodayWidget */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (DA11A5C5000000000000002D /* Exceptions for "TodayWidget" */, ); path = TodayWidget; sourceTree = "<group>"; };
+		DA11A5C5000000000000002A /* TodayWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DA11A5C50000000000000020 /* TodayWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		DA11A5C5000000000000002C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DA11A5C50000000000000007 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DA11A5C50000000000000022;
+			remoteInfo = TodayWidget;
+		};
+		DA11A5C5000000000000002B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DA11A5C50000000000000022 /* TodayWidget */;
+			targetProxy = DA11A5C5000000000000002C /* PBXContainerItemProxy */;
+		};
+		DA11A5C50000000000000029 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DA11A5C5000000000000002A /* TodayWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA11A5C50000000000000022 /* TodayWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DA11A5C50000000000000023;
+			buildPhases = (
+				DA11A5C50000000000000026,
+				DA11A5C50000000000000027,
+				DA11A5C50000000000000028,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DA11A5C50000000000000021 /* TodayWidget */,
+			);
+			name = TodayWidget;
+			productName = TodayWidget;
+			productReference = DA11A5C50000000000000020 /* TodayWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		DA11A5C50000000000000026 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA11A5C50000000000000027 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA11A5C50000000000000028 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA11A5C50000000000000024 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TodayWidget/TodayWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TodayWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Daily Tasks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.daniebeler.dailytasks.TodayWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		DA11A5C50000000000000025 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TodayWidget/TodayWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TodayWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Daily Tasks";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.daniebeler.dailytasks.TodayWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		DA11A5C50000000000000023 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA11A5C50000000000000024 /* Debug */,
+				DA11A5C50000000000000025 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
 		DA11A5C50000000000000001 /* DailyTasks.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DailyTasks.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DA11A5C50000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		DA11A5C50000000000000003 /* iosApp */ = {isa = PBXFileSystemSynchronizedRootGroup; path = iosApp; sourceTree = "<group>"; };
@@ -14,6 +146,7 @@
 			children = (
 				DA11A5C50000000000000002 /* Info.plist */,
 				DA11A5C50000000000000003 /* iosApp */,
+				DA11A5C50000000000000021 /* TodayWidget */,
 				DA11A5C50000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -22,6 +155,7 @@
 			isa = PBXGroup;
 			children = (
 				DA11A5C50000000000000001 /* DailyTasks.app */,
+				DA11A5C50000000000000020 /* TodayWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -34,10 +168,12 @@
 				DA11A5C50000000000000009,
 				DA11A5C5000000000000000A,
 				DA11A5C5000000000000000B,
+				DA11A5C50000000000000029 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DA11A5C5000000000000002B /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DA11A5C50000000000000003 /* iosApp */,
@@ -68,6 +204,7 @@
 			projectRoot = "";
 			targets = (
 				DA11A5C50000000000000006 /* iosApp */,
+				DA11A5C50000000000000022 /* TodayWidget */,
 			);
 		};
 		DA11A5C50000000000000008 /* Compile Kotlin Framework */ = {
@@ -108,10 +245,12 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 7;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 2.0.1;
 				SDKROOT = iphoneos;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_TESTABILITY = YES;
@@ -128,10 +267,12 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CURRENT_PROJECT_VERSION = 7;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				MARKETING_VERSION = 2.0.1;
 				SDKROOT = iphoneos;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
@@ -147,8 +288,8 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -162,7 +303,6 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.daniebeler.dailytasks;
 				PRODUCT_NAME = DailyTasks;
 				SWIFT_VERSION = 5.0;
@@ -176,8 +316,8 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Info.plist;
@@ -191,7 +331,6 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.0.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.daniebeler.dailytasks;
 				PRODUCT_NAME = DailyTasks;
 				SWIFT_VERSION = 5.0;

@@ -16,15 +16,19 @@ import com.daniebeler.dailytasks.resources.widget_add
 import com.daniebeler.dailytasks.resources.widget_manual
 import com.daniebeler.dailytasks.resources.widget_setting_description
 import com.daniebeler.dailytasks.resources.widget_setting_title
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Section of the settings to add the home screen widget. Empty on platforms without a widget. */
 @Composable
 expect fun WidgetSetting()
 
-/** Explains how to add the widget by hand if there is no [onAdd]. */
+/** Shows the [instructions] to add the widget by hand if there is no [onAdd]. */
 @Composable
-internal fun WidgetSettingContent(onAdd: (() -> Unit)?) {
+internal fun WidgetSettingContent(
+    onAdd: (() -> Unit)?,
+    instructions: StringResource = Res.string.widget_manual
+) {
     Column {
         Text(
             text = stringResource(Res.string.widget),
@@ -45,7 +49,7 @@ internal fun WidgetSettingContent(onAdd: (() -> Unit)?) {
                     Text(
                         text = stringResource(
                             if (onAdd != null) Res.string.widget_setting_description
-                            else Res.string.widget_manual
+                            else instructions
                         ),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant

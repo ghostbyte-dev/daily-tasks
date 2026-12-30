@@ -56,6 +56,7 @@
     <string name="widget_setting_description">Sieh deine Aufgaben für heute auf dem Startbildschirm und hake sie ab.</string>
     <string name="widget_add">Hinzufügen</string>
     <string name="widget_manual">Halte den Startbildschirm gedrückt, wähle Widgets und suche nach Daily Tasks.</string>
+    <string name="widget_manual_ios">Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und suche nach Daily Tasks.</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

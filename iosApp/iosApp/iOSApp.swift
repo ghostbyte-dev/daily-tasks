@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import ComposeApp
 
 @main
@@ -13,7 +14,9 @@ struct iOSApp: App {
 
 struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController()
+        MainViewControllerKt.MainViewController(reloadWidgets: {
+            WidgetCenter.shared.reloadAllTimelines()
+        })
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}

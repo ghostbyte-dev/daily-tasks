@@ -11,8 +11,11 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Works out which tasks there are on a new day. Used by the app and the widget, so there must
- * only be one instance, or both could create the same tasks.
+ * Works out which tasks there are on a new day. Used by the app and the Android widget, so there
+ * must only be one instance, or both could create the same tasks.
+ *
+ * The iOS widget runs in its own process without this code. Its TaskStore.swift follows the same
+ * rules, so change them there as well.
  */
 @Inject
 @SingleIn(AppScope::class)
@@ -39,7 +42,7 @@ class TaskPlanner(
                 tomorrow.takeIf { routine.isDueOn(it) }
             )
             dueDays.filter { it > routine.lastGeneratedDate }.forEach { day ->
-                routineRepository.markGenerated(routine.id, day)
+                if (!routineRepository.claimDay(routine.id, day)) return@forEach
                 taskRepository.storeTask(
                     Task(
                         id = 0,

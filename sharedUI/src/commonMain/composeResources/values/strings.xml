@@ -55,6 +55,7 @@
     <string name="widget_setting_description">See today's tasks on your home screen and check them off.</string>
     <string name="widget_add">Add</string>
     <string name="widget_manual">Long-press your home screen, choose Widgets and look for Daily Tasks.</string>
+    <string name="widget_manual_ios">Long-press your home screen, tap Edit, then Add Widget, and look for Daily Tasks.</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

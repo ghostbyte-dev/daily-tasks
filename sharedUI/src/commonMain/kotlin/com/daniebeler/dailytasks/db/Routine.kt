@@ -37,6 +37,13 @@ interface RoutineDao {
     @Query("UPDATE $TABLE_ROUTINES SET lastGeneratedDate = :day WHERE id = :id")
     suspend fun markGenerated(id: Long, day: Long)
 
+    /** Returns 0 if the task for [day] was already created. */
+    @Query(
+        "UPDATE $TABLE_ROUTINES SET lastGeneratedDate = :day " +
+                "WHERE id = :id AND lastGeneratedDate < :day"
+    )
+    suspend fun claimDay(id: Long, day: Long): Int
+
     @Query("DELETE FROM $TABLE_ROUTINES WHERE id = :id")
     suspend fun delete(id: Long)
 }

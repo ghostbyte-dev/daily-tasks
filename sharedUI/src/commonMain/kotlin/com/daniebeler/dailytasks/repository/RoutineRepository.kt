@@ -14,5 +14,9 @@ class RoutineRepository(
         dao.update(id, name, intervalDays)
 
     suspend fun markGenerated(id: Long, day: Long) = dao.markGenerated(id, day)
+
+    /** Marks [day] as generated. False if it already was, maybe by the iOS widget. */
+    suspend fun claimDay(id: Long, day: Long): Boolean = dao.claimDay(id, day) > 0
+
     suspend fun delete(id: Long) = dao.delete(id)
 }

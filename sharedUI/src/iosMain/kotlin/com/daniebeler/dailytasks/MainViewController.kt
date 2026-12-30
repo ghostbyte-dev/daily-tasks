@@ -8,6 +8,10 @@ import platform.UIKit.UIViewController
 // One graph per process, so there is only ever one database instance
 private val appGraph: IosAppGraph by lazy { createGraph<IosAppGraph>() }
 
-fun MainViewController(): UIViewController = ComposeUIViewController {
-    App(appGraph.metroViewModelFactory)
+/** [reloadWidgets] is called whenever something changes that the widget shows. */
+fun MainViewController(reloadWidgets: () -> Unit): UIViewController {
+    appGraph.widgetUpdater.start(reloadWidgets)
+    return ComposeUIViewController {
+        App(appGraph.metroViewModelFactory)
+    }
 }

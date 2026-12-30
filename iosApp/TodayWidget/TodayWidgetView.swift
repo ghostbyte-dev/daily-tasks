@@ -132,7 +132,7 @@ private struct CheckboxStyle: ToggleStyle {
         ZStack {
             if configuration.isOn {
                 RoundedRectangle(cornerRadius: 7)
-                    .fill(theme.primary)
+                    .fill(theme.success)
                     .overlay {
                         // Cut out, so that it is also visible when the system tints the widget
                         CheckMark()

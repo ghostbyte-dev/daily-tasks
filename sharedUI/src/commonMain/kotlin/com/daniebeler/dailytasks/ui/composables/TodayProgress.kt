@@ -23,7 +23,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
@@ -33,6 +32,7 @@ import com.daniebeler.dailytasks.resources.progress_count
 import com.daniebeler.dailytasks.resources.progress_good_start
 import com.daniebeler.dailytasks.resources.progress_halfway
 import com.daniebeler.dailytasks.resources.progress_start
+import com.daniebeler.dailytasks.ui.theme.success
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -40,9 +40,8 @@ import org.jetbrains.compose.resources.stringResource
 fun TodayProgress(done: Int, total: Int, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val allDone = total > 0 && done == total
-    val success = if (colors.background.luminance() < 0.5f) Color(0xFF81C784) else Color(0xFF2E7D32)
     val accent by animateColorAsState(
-        targetValue = if (allDone) success else colors.primary,
+        targetValue = if (allDone) colors.success else colors.primary,
         animationSpec = tween(300),
         label = "accent"
     )

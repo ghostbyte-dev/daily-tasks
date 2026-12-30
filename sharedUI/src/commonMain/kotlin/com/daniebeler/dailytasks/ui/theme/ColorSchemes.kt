@@ -1,8 +1,10 @@
 package com.daniebeler.dailytasks.ui.theme
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 // Light
 private val LightBackground = Color(0xFFF5F5F3)
@@ -185,3 +187,7 @@ internal val PinkDarkColorScheme = darkColorScheme(
     inverseOnSurface = PinkDarkBackground,
     inversePrimary = PinkDarkPrimary,
 )
+
+/** Green for everything that is done. Text and icons on top of it use the background color. */
+val ColorScheme.success: Color
+    get() = if (background.luminance() < 0.5f) Color(0xFF81C784) else Color(0xFF2E7D32)

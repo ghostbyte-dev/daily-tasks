@@ -230,7 +230,7 @@ private fun Checkbox(task: Task, description: String?, colors: WidgetColors) {
             ),
             contentDescription = description,
             colorFilter = ColorFilter.tint(
-                if (task.isCompleted) colors.primary else colors.checkboxBorder
+                if (task.isCompleted) colors.success else colors.checkboxBorder
             ),
             modifier = GlanceModifier.size(26.dp)
         )
@@ -238,7 +238,7 @@ private fun Checkbox(task: Task, description: String?, colors: WidgetColors) {
             Image(
                 provider = ImageProvider(R.drawable.widget_check),
                 contentDescription = null,
-                colorFilter = ColorFilter.tint(colors.onPrimary),
+                colorFilter = ColorFilter.tint(colors.background),
                 modifier = GlanceModifier.size(26.dp)
             )
         }

@@ -12,6 +12,7 @@ import com.daniebeler.dailytasks.resources.nothing_planned
 import com.daniebeler.dailytasks.resources.overdue_count
 import com.daniebeler.dailytasks.resources.progress_count
 import com.daniebeler.dailytasks.resources.today
+import com.daniebeler.dailytasks.ui.theme.success
 import org.jetbrains.compose.resources.getString
 
 internal class WidgetState(
@@ -26,7 +27,7 @@ internal class WidgetColors(private val light: ColorScheme, private val dark: Co
     val text = provider { it.onSurface }
     val mutedText = provider { it.onSurfaceVariant }
     val primary = provider { it.primary }
-    val onPrimary = provider { it.onPrimary }
+    val success = provider { it.success }
     val checkboxBorder = provider { it.outline }
     val track = provider { it.surfaceContainerHighest }
     val divider = provider { it.outlineVariant.copy(alpha = 0.5f) }

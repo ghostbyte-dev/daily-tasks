@@ -29,8 +29,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.daniebeler.dailytasks.ui.theme.success
 
-/** Rounded square that fills up and draws its check mark when it gets checked. */
+/** Rounded square that turns green and draws its check mark when it gets checked. */
 @Composable
 fun TaskCheckbox(
     checked: Boolean,
@@ -40,10 +41,10 @@ fun TaskCheckbox(
     val colors = MaterialTheme.colorScheme
     val transition = updateTransition(checked, label = "checkbox")
     val fillColor by transition.animateColor({ tween(150) }, label = "fill") {
-        if (it) colors.primary else colors.primary.copy(alpha = 0f)
+        if (it) colors.success else colors.success.copy(alpha = 0f)
     }
     val borderColor by transition.animateColor({ tween(150) }, label = "border") {
-        if (it) colors.primary else colors.outline
+        if (it) colors.success else colors.outline
     }
     val checkProgress by transition.animateFloat({ tween(200) }, label = "check") {
         if (it) 1f else 0f
@@ -102,7 +103,7 @@ fun TaskCheckbox(
                 pathMeasure.getSegment(0f, pathMeasure.length * checkProgress, visiblePath)
                 drawPath(
                     path = visiblePath,
-                    color = colors.onPrimary,
+                    color = colors.background,
                     style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
                 )
             }

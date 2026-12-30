@@ -39,6 +39,8 @@ struct WidgetTheme {
     let text: Color
     let mutedText: Color
     let primary: Color
+    /// Green for everything that is done.
+    let success: Color
     let checkboxBorder: Color
     let track: Color
     let divider: Color
@@ -48,6 +50,7 @@ struct WidgetTheme {
         text: Color(hex: 0x1A1A1A),
         mutedText: Color(hex: 0x5C5C5C),
         primary: Color(hex: 0x1A1A1A),
+        success: Color(hex: 0x2E7D32),
         checkboxBorder: Color(hex: 0x8A8A8A),
         track: Color(hex: 0xDDDDDB),
         divider: Color(hex: 0xCFCFCD)
@@ -58,6 +61,7 @@ struct WidgetTheme {
         text: Color(hex: 0xEDEDED),
         mutedText: Color(hex: 0xA3A3A3),
         primary: Color(hex: 0xEDEDED),
+        success: Color(hex: 0x81C784),
         checkboxBorder: Color(hex: 0x7A7A7A),
         track: Color(hex: 0x2A2A2A),
         divider: Color(hex: 0x333333)
@@ -68,6 +72,7 @@ struct WidgetTheme {
         text: Color(hex: 0x7D1F42),
         mutedText: Color(hex: 0x804659),
         primary: Color(hex: 0xD93A70),
+        success: Color(hex: 0x2E7D32),
         checkboxBorder: Color(hex: 0xAB687E),
         track: Color(hex: 0xE9B7CB),
         divider: Color(hex: 0xE4BCCB)
@@ -78,6 +83,7 @@ struct WidgetTheme {
         text: Color(hex: 0xFBE4EC),
         mutedText: Color(hex: 0xD9A9BA),
         primary: Color(hex: 0xFF8FB3),
+        success: Color(hex: 0x81C784),
         checkboxBorder: Color(hex: 0xA2788A),
         track: Color(hex: 0x422A34),
         divider: Color(hex: 0x523540)

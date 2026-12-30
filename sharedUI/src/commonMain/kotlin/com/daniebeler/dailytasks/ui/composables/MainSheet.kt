@@ -51,7 +51,8 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
             is MainSheet.EditTask -> {
                 val today by viewModel.listToday
                 val tomorrow by viewModel.listTomorrow
-                (today + tomorrow).firstOrNull { it.id == sheet.id }?.let { task ->
+                val overdue by viewModel.listOverdue
+                (today + tomorrow + overdue).firstOrNull { it.id == sheet.id }?.let { task ->
                     EditTaskBottomSheet(
                         initialName = task.name,
                         onDismiss = onDismiss,
@@ -59,6 +60,9 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
                         onDelete = { viewModel.deleteTask(task.id) },
                         onMoveToTomorrow = if (today.any { it.id == task.id }) {
                             { name -> viewModel.moveToTomorrow(task.id, name) }
+                        } else null,
+                        onMoveToToday = if (overdue.any { it.id == task.id && !it.isCompleted }) {
+                            { name -> viewModel.moveToToday(task.id, name) }
                         } else null
                     )
                 }

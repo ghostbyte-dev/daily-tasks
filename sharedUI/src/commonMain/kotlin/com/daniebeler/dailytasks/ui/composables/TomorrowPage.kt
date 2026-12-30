@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.nothing_planned_tomorrow
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.stringResource
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -25,6 +27,7 @@ fun TomorrowPage(
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
+    val today by viewModel.currentDay
     val tasks by viewModel.listTomorrow
     val reorderableState = rememberReorderableLazyListState(
         lazyListState, scrollThresholdPadding = pagePadding
@@ -67,7 +70,10 @@ fun TomorrowPage(
             }
         }
 
-        TomorrowHeader(onOpenSettings = onOpenSettings)
+        TomorrowHeader(
+            date = today.plus(1, DateTimeUnit.DAY),
+            onOpenSettings = onOpenSettings
+        )
 
         TomorrowFooter(
             onBackToToday = onNavigateToToday,

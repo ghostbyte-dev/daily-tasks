@@ -17,8 +17,9 @@ data class Routine(
     val lastGeneratedDate: Long = 0 // epoch day a task was last created for
 )
 
-fun Routine.isDueOn(day: Long): Boolean =
-    day >= startDate && (day - startDate) % intervalDays == 0L
+/** The last day up to and including [day] on which the routine was due, or null if there is none. */
+fun Routine.lastDueDay(day: Long): Long? =
+    if (day < startDate) null else day - (day - startDate) % intervalDays
 
 @Dao
 interface RoutineDao {

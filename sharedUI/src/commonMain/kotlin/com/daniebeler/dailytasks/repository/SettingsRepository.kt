@@ -9,6 +9,9 @@ import dev.zacsweers.metro.Inject
 private const val KEY_THEME_MODE = "theme_mode"
 private const val KEY_COLORS = "colors"
 private const val KEY_LANGUAGE = "language"
+private const val KEY_OVERDUE_SINCE = "overdue_since"
+
+private const val INITIAL_OVERDUE_DAYS = 7
 
 @Inject
 class SettingsRepository(
@@ -40,4 +43,14 @@ class SettingsRepository(
     fun setLanguage(language: AppLanguage) {
         store.putString(KEY_LANGUAGE, language.name)
     }
+
+    /**
+     * Epoch day from which on unfinished tasks count as overdue. Set once, on the first call, so
+     * that an update of the app doesn't bring back everything that was ever left unfinished.
+     */
+    fun getOverdueSince(today: Long): Long =
+        store.getString(KEY_OVERDUE_SINCE)?.toLongOrNull()
+            ?: (today - INITIAL_OVERDUE_DAYS).also {
+                store.putString(KEY_OVERDUE_SINCE, it.toString())
+            }
 }

@@ -36,8 +36,6 @@ import com.daniebeler.dailytasks.resources.day_names
 import com.daniebeler.dailytasks.resources.month_names
 import com.daniebeler.dailytasks.resources.today
 import com.daniebeler.dailytasks.resources.tomorrow
-import com.daniebeler.dailytasks.utils.today
-import com.daniebeler.dailytasks.utils.tomorrow
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.format.DayOfWeekNames
 import kotlinx.datetime.format.MonthNames
@@ -60,13 +58,14 @@ fun pagePadding(): PaddingValues = PaddingValues(
 
 @Composable
 fun TodayHeader(
+    date: LocalDate,
     onNewTask: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     DayHeader(
         title = stringResource(Res.string.today),
-        date = today(),
+        date = date,
         onNewTask = onNewTask,
         onOpenSettings = onOpenSettings,
         modifier = modifier
@@ -74,10 +73,14 @@ fun TodayHeader(
 }
 
 @Composable
-fun TomorrowHeader(onOpenSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun TomorrowHeader(
+    date: LocalDate,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     DayHeader(
         title = stringResource(Res.string.tomorrow),
-        date = tomorrow(),
+        date = date,
         onOpenSettings = onOpenSettings,
         modifier = modifier
     )

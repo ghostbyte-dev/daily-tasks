@@ -18,6 +18,11 @@ class TaskRepository(
         return taskDao.getTasksFromDay(tomorrow().toEpochDays())
     }
 
+    /** Unfinished tasks of earlier days, but none from before the epoch day [since]. */
+    suspend fun getOverdueTasks(since: Long): List<Task> {
+        return taskDao.getUnfinishedTasksBefore(day = today().toEpochDays(), since = since)
+    }
+
     suspend fun storeTask(task: Task): Long {
         return taskDao.insertTask(task)
     }

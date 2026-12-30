@@ -21,6 +21,13 @@
     <string name="progress_count">%1$d of %2$d done</string>
     <string name="edit_task">Edit task</string>
     <string name="move_to_tomorrow">Move to tomorrow</string>
+    <string name="move_to_today">Move to today</string>
+    <string name="overdue_title">Still open</string>
+    <string name="overdue_move_all">Move all to today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="days_ago">%1$d days ago</string>
+    <string name="show_all">Show all (%1$d)</string>
+    <string name="show_less">Show less</string>
     <string name="task_placeholder">What do you want to get done?</string>
     <string name="delete">Delete</string>
     <string name="routines">Routines</string>

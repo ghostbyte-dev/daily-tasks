@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 
@@ -32,6 +33,11 @@ fun MyMainScreen(
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState { 2 }
     var sheet by rememberSaveable(stateSaver = MainSheet.Saver) { mutableStateOf(null) }
+
+    LifecycleResumeEffect(viewModel) {
+        viewModel.reloadOnNewDay()
+        onPauseOrDispose {}
+    }
 
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(

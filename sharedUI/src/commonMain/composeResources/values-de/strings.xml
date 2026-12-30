@@ -22,6 +22,13 @@
     <string name="progress_count">%1$d von %2$d erledigt</string>
     <string name="edit_task">Aufgabe bearbeiten</string>
     <string name="move_to_tomorrow">Auf morgen verschieben</string>
+    <string name="move_to_today">Auf heute verschieben</string>
+    <string name="overdue_title">Noch offen</string>
+    <string name="overdue_move_all">Alle auf heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="days_ago">Vor %1$d Tagen</string>
+    <string name="show_all">Alle anzeigen (%1$d)</string>
+    <string name="show_less">Weniger anzeigen</string>
     <string name="task_placeholder">Was möchtest du erledigen?</string>
     <string name="delete">Löschen</string>
     <string name="routines">Routinen</string>

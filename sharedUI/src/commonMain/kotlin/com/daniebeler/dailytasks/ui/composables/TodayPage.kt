@@ -27,6 +27,9 @@ fun TodayPage(
     val pagePadding = pagePadding()
     val tasks by viewModel.listToday
 
+    val today by viewModel.currentDay
+    val overdueTasks by viewModel.listOverdue
+
     val doneCount = tasks.count { it.isCompleted }
 
     val reorderableState = rememberReorderableLazyListState(
@@ -41,6 +44,20 @@ fun TodayPage(
             modifier = Modifier.fillMaxSize(),
             contentPadding = pagePadding,
         ) {
+            if (overdueTasks.isNotEmpty()) {
+                item(key = "overdue") {
+                    OverdueSection(
+                        tasks = overdueTasks,
+                        today = today,
+                        viewModel = viewModel,
+                        onOpenSheet = onOpenSheet,
+                        modifier = Modifier
+                            .padding(horizontal = 20.dp)
+                            .padding(bottom = 12.dp)
+                    )
+                }
+            }
+
             if (tasks.isNotEmpty()) {
                 item {
                     TodayProgress(
@@ -73,6 +90,7 @@ fun TodayPage(
         }
 
         TodayHeader(
+            date = today,
             onNewTask = { onOpenSheet(MainSheet.NewTask(isForToday = true)) },
             onOpenSettings = onOpenSettings
         )

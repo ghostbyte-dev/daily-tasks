@@ -26,7 +26,7 @@ fun TomorrowPage(
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
-    val today = viewModel.currentDay
+    val tomorrow = viewModel.currentDay.plus(1, DateTimeUnit.DAY)
     val tasks = viewModel.listTomorrow
     val reorderableState = rememberReorderableLazyListState(
         lazyListState, scrollThresholdPadding = pagePadding
@@ -70,13 +70,13 @@ fun TomorrowPage(
         }
 
         TomorrowHeader(
-            date = today.plus(1, DateTimeUnit.DAY),
+            date = tomorrow,
             onOpenSettings = onOpenSettings
         )
 
         TomorrowFooter(
             onBackToToday = onNavigateToToday,
-            onNewTask = { onOpenSheet(MainSheet.NewTask(isForToday = false)) },
+            onNewTask = { onOpenSheet(MainSheet.NewTask(tomorrow.toEpochDays())) },
             modifier = Modifier.align(Alignment.BottomCenter)
         )
     }

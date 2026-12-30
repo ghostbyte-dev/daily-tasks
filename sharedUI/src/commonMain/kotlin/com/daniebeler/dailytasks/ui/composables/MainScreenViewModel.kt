@@ -12,7 +12,6 @@ import com.daniebeler.dailytasks.repository.RoutineRepository
 import com.daniebeler.dailytasks.repository.TaskPlanner
 import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.utils.today
-import com.daniebeler.dailytasks.utils.tomorrow
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesIntoMap
 import dev.zacsweers.metro.Inject
@@ -45,7 +44,7 @@ class MainScreenViewModel(
 
     private val loadMutex = Mutex()
 
-    /** The day the lists were loaded for. */
+    /** The day the lists were loaded for. Changes to them have to use it instead of today(). */
     var currentDay by mutableStateOf(today())
         private set
 
@@ -54,15 +53,19 @@ class MainScreenViewModel(
     }
 
     fun loadData() {
-        currentDay = today()
         viewModelScope.launch {
             loadMutex.withLock {
+                val day = today()
                 taskPlanner.generateDueRoutines()
                 val allRoutines = routineRepository.getAll()
                 val overdue = taskPlanner.getOverdueTasks()
-                listToday = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
-                listTomorrow =
+                val tasksToday = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
+                val tasksTomorrow =
                     taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
+                // All at once, so that the lists always belong to the current day
+                currentDay = day
+                listToday = tasksToday
+                listTomorrow = tasksTomorrow
                 listOverdue = overdue
                 routines = allRoutines
             }
@@ -83,6 +86,11 @@ class MainScreenViewModel(
                 listToday = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
             }
         }
+    }
+
+    /** Call regularly while the app is open. Does nothing if it is still the same day. */
+    fun loadNewDay() {
+        if (today() != currentDay) loadData()
     }
 
     /** Shows changed routines, and what they changed about tomorrow. */
@@ -106,19 +114,23 @@ class MainScreenViewModel(
         if (isForToday) listToday = tasks else listTomorrow = tasks
     }
 
-    fun addTask(text: String, isForToday: Boolean) {
-        val date = if (isForToday) today() else tomorrow()
+    /** Adds a task to the epoch day [day], or to today if that day is already over. */
+    fun addTask(text: String, day: Long) {
         viewModelScope.launch {
-            val epochDay = date.toEpochDays()
-            val task = Task(
-                id = 0,
-                date = epochDay,
-                name = text,
-                isCompleted = false,
-                orderNumber = tasksFor(isForToday).size
-            )
-            val id = taskRepository.storeTask(task)
-            setTasksFor(isForToday, tasksFor(isForToday) + task.copy(id = id))
+            // Otherwise a reload could already contain the task, and it would be added twice
+            loadMutex.withLock {
+                val today = currentDay.toEpochDays()
+                val isForToday = day <= today
+                val task = Task(
+                    id = 0,
+                    date = if (isForToday) today else day,
+                    name = text,
+                    isCompleted = false,
+                    orderNumber = tasksFor(isForToday).size
+                )
+                val id = taskRepository.storeTask(task)
+                setTasksFor(isForToday, tasksFor(isForToday) + task.copy(id = id))
+            }
         }
     }
 
@@ -149,7 +161,7 @@ class MainScreenViewModel(
         val task = listToday.firstOrNull { it.id == id } ?: return
         val moved = task.copy(
             name = name,
-            date = tomorrow().toEpochDays(),
+            date = currentDay.toEpochDays() + 1,
             orderNumber = listTomorrow.size
         )
         // Close the gap in the order numbers
@@ -174,7 +186,7 @@ class MainScreenViewModel(
         moveToToday(listOverdue.filter { !it.isCompleted }.sortedBy { it.date })
 
     private fun moveToToday(tasks: List<Task>) {
-        val today = today().toEpochDays()
+        val today = currentDay.toEpochDays()
         val firstOrder = listToday.size
         val moved = tasks.mapIndexed { i, t -> t.copy(date = today, orderNumber = firstOrder + i) }
         val ids = moved.map { it.id }.toSet()

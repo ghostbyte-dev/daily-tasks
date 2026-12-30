@@ -6,7 +6,8 @@ import androidx.compose.runtime.saveable.Saver
 
 /** The sheets that can be opened from the main screen. */
 sealed interface MainSheet {
-    data class NewTask(val isForToday: Boolean) : MainSheet
+    /** [day] is an epoch day, so that it stays the same when a new day starts meanwhile. */
+    data class NewTask(val day: Long) : MainSheet
     data class EditTask(val id: Long) : MainSheet
     data object NewRoutine : MainSheet
     data class EditRoutine(val id: Long) : MainSheet
@@ -17,7 +18,7 @@ sealed interface MainSheet {
             save = { sheet ->
                 when (sheet) {
                     null -> ""
-                    is NewTask -> "newTask:${sheet.isForToday}"
+                    is NewTask -> "newTask:${sheet.day}"
                     is EditTask -> "editTask:${sheet.id}"
                     NewRoutine -> "newRoutine:"
                     is EditRoutine -> "editRoutine:${sheet.id}"
@@ -26,7 +27,7 @@ sealed interface MainSheet {
             restore = { saved ->
                 val value = saved.substringAfter(':')
                 when (saved.substringBefore(':')) {
-                    "newTask" -> NewTask(value.toBoolean())
+                    "newTask" -> NewTask(value.toLong())
                     "editTask" -> EditTask(value.toLong())
                     "newRoutine" -> NewRoutine
                     "editRoutine" -> EditRoutine(value.toLong())
@@ -42,9 +43,9 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
     key(sheet) {
         when (sheet) {
             is MainSheet.NewTask -> NewTaskBottomSheet(
-                isForToday = sheet.isForToday,
+                isForToday = sheet.day <= viewModel.currentDay.toEpochDays(),
                 onDismiss = onDismiss,
-                onSave = { viewModel.addTask(it, sheet.isForToday) }
+                onSave = { viewModel.addTask(it, sheet.day) }
             )
 
             is MainSheet.EditTask -> {

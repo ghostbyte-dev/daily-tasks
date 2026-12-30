@@ -90,7 +90,7 @@ fun TodayPage(
 
         TodayHeader(
             date = today,
-            onNewTask = { onOpenSheet(MainSheet.NewTask(isForToday = true)) },
+            onNewTask = { onOpenSheet(MainSheet.NewTask(today.toEpochDays())) },
             onOpenSettings = onOpenSettings
         )
 

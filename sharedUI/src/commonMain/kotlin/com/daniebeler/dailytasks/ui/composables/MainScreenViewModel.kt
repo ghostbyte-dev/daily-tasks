@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.db.Task
+import com.daniebeler.dailytasks.db.isDueOn
 import com.daniebeler.dailytasks.db.lastDueDay
 import com.daniebeler.dailytasks.repository.RoutineRepository
 import com.daniebeler.dailytasks.repository.SettingsRepository
@@ -85,28 +86,56 @@ class MainScreenViewModel(
     }
 
     /**
-     * Creates the latest task of every routine that hasn't been generated yet. If the app wasn't
-     * opened on the day it was due, the task has that earlier date and is overdue.
+     * Creates the latest task of every routine that hasn't been generated yet, and the one for
+     * tomorrow, so that it can be planned like any other task. If the app wasn't opened on the
+     * day a routine was due, its task has that earlier date and is overdue.
      */
     private suspend fun generateDueRoutines() = generateMutex.withLock {
         val today = today().toEpochDays()
-        var nextOrder = taskRepository.getTasksOfToday().size
+        val tomorrow = today + 1
+        var nextOrderToday = taskRepository.getTasksOfToday().size
+        var nextOrderTomorrow = taskRepository.getTasksOfTomorrow().size
         routineRepository.getAll().forEach { routine ->
-            val dueDay = routine.lastDueDay(today) ?: return@forEach
-            if (routine.lastGeneratedDate < dueDay) {
-                routineRepository.markGenerated(routine.id, dueDay)
+            val dueDays = listOfNotNull(
+                routine.lastDueDay(today),
+                tomorrow.takeIf { routine.isDueOn(it) }
+            )
+            dueDays.filter { it > routine.lastGeneratedDate }.forEach { day ->
+                routineRepository.markGenerated(routine.id, day)
                 taskRepository.storeTask(
                     Task(
                         id = 0,
-                        date = dueDay,
+                        date = day,
                         name = routine.name,
                         isCompleted = false,
-                        orderNumber = if (dueDay == today) nextOrder++ else 0,
+                        orderNumber = when (day) {
+                            today -> nextOrderToday++
+                            tomorrow -> nextOrderTomorrow++
+                            else -> 0
+                        },
                         routineId = routine.id
                     )
                 )
             }
         }
+    }
+
+    /** The unfinished task that was already created for tomorrow, if it still exists. */
+    private suspend fun tomorrowsTaskOf(routine: Routine): Task? =
+        if (routine.lastGeneratedDate < tomorrow().toEpochDays()) null
+        else taskRepository.getTasksOfTomorrow()
+            .filter { it.routineId == routine.id && !it.isCompleted }
+            // Today's task may have been moved to tomorrow as well, but it is older
+            .maxByOrNull { it.id }
+
+    /** Shows changed routines, and what they changed about tomorrow. */
+    private suspend fun reloadRoutines() {
+        generateDueRoutines()
+        listTomorrow.value = taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
+            // Close gaps in the order numbers
+            .mapIndexed { i, t -> t.copy(orderNumber = i) }
+        saveOrder(isForToday = false)
+        routines.value = routineRepository.getAll()
     }
 
     /** Whether [task] comes from a routine that still exists. */
@@ -241,29 +270,44 @@ class MainScreenViewModel(
             routineRepository.add(
                 Routine(name = name, intervalDays = intervalDays, startDate = tomorrow)
             )
-            routines.value = routineRepository.getAll()
+            reloadRoutines()
         }
     }
 
+    /** Applies from tomorrow on. Tasks of today and earlier days stay as they are. */
     fun updateRoutine(id: Long, name: String, intervalDays: Int) {
         viewModelScope.launch {
-            val previous = routineRepository.getAll().firstOrNull { it.id == id }
-            val yesterday = today().toEpochDays() - 1
-            if (previous != null && previous.intervalDays != intervalDays &&
-                previous.lastGeneratedDate < yesterday
-            ) {
-                // The new interval must not make the routine overdue in hindsight
-                routineRepository.markGenerated(id, yesterday)
-            }
+            val previous = routineRepository.getAll().firstOrNull { it.id == id } ?: return@launch
+            val tomorrow = tomorrow().toEpochDays()
+            val dueTomorrow = previous.copy(intervalDays = intervalDays).isDueOn(tomorrow)
+            val tomorrowsTask = tomorrowsTaskOf(previous)
+
             routineRepository.update(id, name, intervalDays)
-            routines.value = routineRepository.getAll()
+            if (previous.intervalDays != intervalDays &&
+                !(dueTomorrow && previous.lastGeneratedDate == tomorrow)
+            ) {
+                // The new interval must not make the routine due today or earlier in hindsight
+                routineRepository.markGenerated(id, tomorrow - 1)
+            }
+            if (tomorrowsTask != null) {
+                if (!dueTomorrow) {
+                    taskRepository.deleteTask(tomorrowsTask.id)
+                } else if (tomorrowsTask.name == previous.name) {
+                    // Keeps a name that was changed just for tomorrow
+                    taskRepository.updateTaskText(tomorrowsTask.id, name)
+                }
+            }
+            reloadRoutines()
         }
     }
 
+    /** Also deletes the task for tomorrow, but not those of today and earlier days. */
     fun deleteRoutine(id: Long) {
         viewModelScope.launch {
+            val routine = routineRepository.getAll().firstOrNull { it.id == id } ?: return@launch
+            tomorrowsTaskOf(routine)?.let { taskRepository.deleteTask(it.id) }
             routineRepository.delete(id)
-            routines.value = routineRepository.getAll()
+            reloadRoutines()
         }
     }
 }

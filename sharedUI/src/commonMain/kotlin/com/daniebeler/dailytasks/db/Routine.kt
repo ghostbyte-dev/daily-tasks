@@ -21,6 +21,8 @@ data class Routine(
 fun Routine.lastDueDay(day: Long): Long? =
     if (day < startDate) null else day - (day - startDate) % intervalDays
 
+fun Routine.isDueOn(day: Long): Boolean = lastDueDay(day) == day
+
 @Dao
 interface RoutineDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)

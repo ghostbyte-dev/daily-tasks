@@ -38,6 +38,9 @@ import com.daniebeler.dailytasks.resources.overdue_title
 import com.daniebeler.dailytasks.resources.show_all
 import com.daniebeler.dailytasks.resources.show_less
 import com.daniebeler.dailytasks.resources.yesterday
+import com.daniebeler.dailytasks.ui.theme.warning
+import com.daniebeler.dailytasks.ui.theme.warningContainer
+import com.daniebeler.dailytasks.ui.theme.warningText
 import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -57,7 +60,13 @@ fun OverdueSection(
     var expanded by rememberSaveable { mutableStateOf(false) }
     val visibleTasks = if (expanded) tasks else tasks.take(COLLAPSED_COUNT)
 
-    OutlinedPanel(modifier = modifier) {
+    val accent = MaterialTheme.colorScheme.warning
+
+    OutlinedPanel(
+        modifier = modifier,
+        color = MaterialTheme.colorScheme.warningContainer,
+        borderColor = accent
+    ) {
         Column(
             modifier = Modifier
                 .animateContentSize()
@@ -75,12 +84,16 @@ fun OverdueSection(
                     text = stringResource(Res.string.overdue_title),
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
+                    color = accent,
                     modifier = Modifier
                         .weight(1f)
                         .semantics { heading() }
                 )
                 if (tasks.count { !it.isCompleted } > 1) {
-                    TextButton(onClick = viewModel::moveAllToToday) {
+                    TextButton(
+                        onClick = viewModel::moveAllToToday,
+                        colors = ButtonDefaults.textButtonColors(contentColor = accent)
+                    ) {
                         Text(stringResource(Res.string.overdue_move_all))
                     }
                 }
@@ -89,7 +102,7 @@ fun OverdueSection(
             visibleTasks.forEachIndexed { index, task ->
                 key(task.id) {
                     if (index > 0) {
-                        ListDivider()
+                        ListDivider(color = accent.copy(alpha = 0.25f))
                     }
                     OverdueRow(
                         task = task,
@@ -105,6 +118,7 @@ fun OverdueSection(
             if (tasks.size > COLLAPSED_COUNT) {
                 TextButton(
                     onClick = { expanded = !expanded },
+                    colors = ButtonDefaults.textButtonColors(contentColor = accent),
                     modifier = Modifier.padding(horizontal = 8.dp)
                 ) {
                     Text(
@@ -140,7 +154,8 @@ private fun OverdueRow(
             Text(
                 text = task.name,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (task.isCompleted) colors.onSurfaceVariant else colors.onSurface,
+                fontWeight = FontWeight.Bold,
+                color = if (task.isCompleted) colors.warning else colors.warningText,
                 textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null
             )
             Row(
@@ -151,10 +166,10 @@ private fun OverdueRow(
                     text = if (daysAgo <= 1) stringResource(Res.string.yesterday)
                     else stringResource(Res.string.days_ago, daysAgo),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = colors.onSurfaceVariant
+                    color = colors.warning
                 )
                 if (isRoutine) {
-                    RoutineIcon(Modifier.size(14.dp))
+                    RoutineIcon(Modifier.size(14.dp), color = colors.warning)
                 }
             }
         }
@@ -163,11 +178,15 @@ private fun OverdueRow(
                 Icon(
                     painter = painterResource(Res.drawable.ic_plus),
                     contentDescription = stringResource(Res.string.move_to_today),
-                    tint = colors.primary,
+                    tint = colors.warning,
                     modifier = Modifier.size(ButtonDefaults.IconSize)
                 )
             }
         }
-        TaskCheckbox(checked = task.isCompleted, onCheckedChange = onCheckedChange)
+        TaskCheckbox(
+            checked = task.isCompleted,
+            onCheckedChange = onCheckedChange,
+            uncheckedColor = colors.warning
+        )
     }
 }

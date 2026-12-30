@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.StrokeCap
@@ -36,7 +37,8 @@ import com.daniebeler.dailytasks.ui.theme.success
 fun TaskCheckbox(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    uncheckedColor: Color = MaterialTheme.colorScheme.outline
 ) {
     val colors = MaterialTheme.colorScheme
     val transition = updateTransition(checked, label = "checkbox")
@@ -44,7 +46,7 @@ fun TaskCheckbox(
         if (it) colors.success else colors.success.copy(alpha = 0f)
     }
     val borderColor by transition.animateColor({ tween(150) }, label = "border") {
-        if (it) colors.success else colors.outline
+        if (it) colors.success else uncheckedColor
     }
     val checkProgress by transition.animateFloat({ tween(200) }, label = "check") {
         if (it) 1f else 0f

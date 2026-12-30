@@ -191,3 +191,15 @@ internal val PinkDarkColorScheme = darkColorScheme(
 /** Green for everything that is done. Text and icons on top of it use the background color. */
 val ColorScheme.success: Color
     get() = if (background.luminance() < 0.5f) Color(0xFF81C784) else Color(0xFF2E7D32)
+
+/** Orange for tasks of earlier days that are still open. Readable as text on the surface colors. */
+val ColorScheme.warning: Color
+    get() = if (background.luminance() < 0.5f) Color(0xFFFFB74D) else Color(0xFFA84300)
+
+/** Stronger than [warning], for the main text next to it. */
+val ColorScheme.warningText: Color
+    get() = if (background.luminance() < 0.5f) Color(0xFFFFE0B2) else Color(0xFF5C2600)
+
+/** Background behind [warning] and [warningText]. */
+val ColorScheme.warningContainer: Color
+    get() = if (background.luminance() < 0.5f) Color(0xFF2A1D10) else Color(0xFFFFEDE3)

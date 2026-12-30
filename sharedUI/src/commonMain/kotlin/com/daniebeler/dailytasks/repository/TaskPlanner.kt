@@ -21,8 +21,7 @@ import kotlinx.coroutines.sync.withLock
 @SingleIn(AppScope::class)
 class TaskPlanner(
     private val taskRepository: TaskRepository,
-    private val routineRepository: RoutineRepository,
-    private val settingsRepository: SettingsRepository
+    private val routineRepository: RoutineRepository
 ) {
     private val generateMutex = Mutex()
 
@@ -68,7 +67,7 @@ class TaskPlanner(
     suspend fun getOverdueTasks(): List<Task> {
         val today = today().toEpochDays()
         val routinesById = routineRepository.getAll().associateBy { it.id }
-        return taskRepository.getOverdueTasks(settingsRepository.getOverdueSince(today))
+        return taskRepository.getOverdueTasks()
             .filter { task ->
                 if (task.routineId == null) return@filter true
                 val routine = routinesById[task.routineId] ?: return@filter false

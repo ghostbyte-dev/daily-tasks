@@ -14,12 +14,12 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE date = :day")
     suspend fun getTasksFromDay(day: Long): List<Task>
 
-    /** Unfinished tasks from [since] until the day before [day], newest first. */
+    /** Unfinished tasks from before [day], newest first. */
     @Query(
-        "SELECT * FROM tasks WHERE isCompleted = 0 AND date >= :since AND date < :day " +
+        "SELECT * FROM tasks WHERE isCompleted = 0 AND date < :day " +
                 "ORDER BY date DESC, orderNumber"
     )
-    suspend fun getUnfinishedTasksBefore(day: Long, since: Long): List<Task>
+    suspend fun getUnfinishedTasksBefore(day: Long): List<Task>
 
     @Query("UPDATE tasks SET isCompleted = :isCompleted WHERE id = :id")
     suspend fun updateTask(id: Long, isCompleted: Boolean)

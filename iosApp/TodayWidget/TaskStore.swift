@@ -67,22 +67,20 @@ final class TaskStore {
             ))
         }
 
-        // The app stores this day on its first start. See SettingsRepository.getOverdueSince
-        let since = WidgetSettings.overdueSince ?? day - 7
         // A missed routine only counts until it is due again
         query(
             """
             SELECT COUNT(*) FROM tasks LEFT JOIN routines ON routines.id = tasks.routineId
-            WHERE tasks.isCompleted = 0 AND tasks.date >= ?1 AND tasks.date < ?2 AND (
+            WHERE tasks.isCompleted = 0 AND tasks.date < ?1 AND (
                 tasks.routineId IS NULL OR (
                     routines.id IS NOT NULL AND (
-                        ?2 < routines.startDate OR tasks.date >=
-                            ?2 - (?2 - routines.startDate) % routines.intervalDays
+                        ?1 < routines.startDate OR tasks.date >=
+                            ?1 - (?1 - routines.startDate) % routines.intervalDays
                     )
                 )
             )
             """,
-            [since, day]
+            [day]
         ) { row in
             result.overdueCount = Int(sqlite3_column_int(row, 0))
         }

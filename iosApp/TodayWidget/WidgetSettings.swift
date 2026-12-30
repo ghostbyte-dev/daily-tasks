@@ -4,10 +4,6 @@ import SwiftUI
 enum WidgetSettings {
     private static let defaults = UserDefaults(suiteName: TaskStore.appGroup)
 
-    static var overdueSince: Int64? {
-        defaults?.string(forKey: "overdue_since").flatMap(Int64.init)
-    }
-
     /// The colors to use while the system shows [colorScheme].
     static func theme(for colorScheme: ColorScheme) -> WidgetTheme {
         let isDark = switch defaults?.string(forKey: "theme_mode") {

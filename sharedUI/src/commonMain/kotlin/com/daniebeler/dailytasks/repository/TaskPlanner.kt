@@ -60,6 +60,10 @@ class TaskPlanner(
         }
     }
 
+    /** Whether there are tasks for tomorrow, apart from routines, which are created by themselves. */
+    suspend fun isTomorrowPlanned(): Boolean =
+        taskRepository.getTasksOfTomorrow().any { it.routineId == null }
+
     /**
      * Unfinished tasks of earlier days. A missed routine only counts until it is due again, so
      * that a daily routine doesn't pile up.

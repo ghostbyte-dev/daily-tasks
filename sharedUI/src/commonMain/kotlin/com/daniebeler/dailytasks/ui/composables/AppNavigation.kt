@@ -9,10 +9,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.daniebeler.dailytasks.reminder.ReminderTaps
 
 private const val ROUTE_MAIN = "main"
 private const val ROUTE_SETTINGS = "settings"
@@ -23,8 +27,9 @@ private val popEnter = slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(twee
 private val popExit = slideOutHorizontally(tween(300)) { it / 3 } + fadeOut(tween(300))
 
 @Composable
-fun AppNavigation(settingsViewModel: SettingsViewModel) {
+fun AppNavigation(settingsViewModel: SettingsViewModel, reminderTaps: ReminderTaps) {
     val navController = rememberNavController()
+    val reminderTapped by reminderTaps.pending.collectAsState()
 
     // Background behind the pages while they slide and fade
     Surface(
@@ -46,7 +51,9 @@ fun AppNavigation(settingsViewModel: SettingsViewModel) {
                 MyMainScreen(
                     onOpenSettings = {
                         navController.navigate(ROUTE_SETTINGS) { launchSingleTop = true }
-                    }
+                    },
+                    openTomorrow = reminderTapped,
+                    onTomorrowOpened = reminderTaps::onHandled
                 )
             }
             composable(ROUTE_SETTINGS) {
@@ -57,10 +64,19 @@ fun AppNavigation(settingsViewModel: SettingsViewModel) {
                     onSelectColors = settingsViewModel::selectColors,
                     language = settingsViewModel.language,
                     onSelectLanguage = settingsViewModel::selectLanguage,
+                    isReminderEnabled = settingsViewModel.isReminderEnabled,
+                    onEnableReminder = settingsViewModel::enableReminder,
+                    reminderTime = settingsViewModel.reminderTime,
+                    onSelectReminderTime = settingsViewModel::selectReminderTime,
                     // Naming the target keeps a double tap from also closing the main page
                     onBack = { navController.popBackStack(ROUTE_MAIN, inclusive = false) }
                 )
             }
         }
+    }
+
+    // The main page then opens tomorrow
+    LaunchedEffect(reminderTapped) {
+        if (reminderTapped) navController.popBackStack(ROUTE_MAIN, inclusive = false)
     }
 }

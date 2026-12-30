@@ -57,6 +57,14 @@
     <string name="widget_add">Hinzufügen</string>
     <string name="widget_manual">Halte den Startbildschirm gedrückt, wähle Widgets und suche nach Daily Tasks.</string>
     <string name="widget_manual_ios">Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und suche nach Daily Tasks.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="reminder_setting_title">Erinnerung am Abend</string>
+    <string name="reminder_setting_description">Erinnert dich daran, morgen zu planen, falls du es noch nicht getan hast.</string>
+    <string name="reminder_time">Uhrzeit</string>
+    <string name="reminder_not_allowed">Daily Tasks darf keine Mitteilungen senden.</string>
+    <string name="reminder_allow">Erlauben</string>
+    <string name="reminder_text">Was möchtest du morgen erledigen?</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

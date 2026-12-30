@@ -2,6 +2,7 @@ package com.daniebeler.dailytasks
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.daniebeler.dailytasks.reminder.ReminderTaps
 import com.daniebeler.dailytasks.settings.AppLocale
 import com.daniebeler.dailytasks.ui.composables.AppNavigation
 import com.daniebeler.dailytasks.ui.composables.SettingsViewModel
@@ -11,7 +12,7 @@ import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 
 @Composable
-fun App(viewModelFactory: MetroViewModelFactory) {
+fun App(viewModelFactory: MetroViewModelFactory, reminderTaps: ReminderTaps) {
     CompositionLocalProvider(LocalMetroViewModelFactory provides viewModelFactory) {
         val settingsViewModel: SettingsViewModel = metroViewModel()
 
@@ -20,7 +21,7 @@ fun App(viewModelFactory: MetroViewModelFactory) {
                 themeMode = settingsViewModel.themeMode,
                 colors = settingsViewModel.colors
             ) {
-                AppNavigation(settingsViewModel)
+                AppNavigation(settingsViewModel, reminderTaps)
             }
         }
     }

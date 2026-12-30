@@ -56,6 +56,14 @@
     <string name="widget_add">Add</string>
     <string name="widget_manual">Long-press your home screen, choose Widgets and look for Daily Tasks.</string>
     <string name="widget_manual_ios">Long-press your home screen, tap Edit, then Add Widget, and look for Daily Tasks.</string>
+    <string name="cancel">Cancel</string>
+    <string name="reminder">Reminder</string>
+    <string name="reminder_setting_title">Evening reminder</string>
+    <string name="reminder_setting_description">Reminds you to plan tomorrow, unless you already did.</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_not_allowed">Notifications aren't allowed for Daily Tasks.</string>
+    <string name="reminder_allow">Allow</string>
+    <string name="reminder_text">What do you want to get done tomorrow?</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

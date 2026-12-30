@@ -33,12 +33,21 @@ import kotlin.time.Duration.Companion.minutes
 @Composable
 fun MyMainScreen(
     onOpenSettings: () -> Unit,
+    openTomorrow: Boolean,
+    onTomorrowOpened: () -> Unit,
     viewModel: MainScreenViewModel = metroViewModel()
 ) {
 
     val scope = rememberCoroutineScope()
     val pagerState = rememberPagerState { 2 }
     var sheet by rememberSaveable(stateSaver = MainSheet.Saver) { mutableStateOf(null) }
+
+    LaunchedEffect(openTomorrow) {
+        if (openTomorrow) {
+            pagerState.scrollToPage(1)
+            onTomorrowOpened()
+        }
+    }
 
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(viewModel, lifecycleOwner) {

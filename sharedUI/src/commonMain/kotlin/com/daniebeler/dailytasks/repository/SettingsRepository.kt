@@ -5,10 +5,15 @@ import com.daniebeler.dailytasks.settings.AppLanguage
 import com.daniebeler.dailytasks.settings.SettingsStore
 import com.daniebeler.dailytasks.settings.ThemeMode
 import dev.zacsweers.metro.Inject
+import kotlinx.datetime.LocalTime
 
 private const val KEY_THEME_MODE = "theme_mode"
 private const val KEY_COLORS = "colors"
 private const val KEY_LANGUAGE = "language"
+private const val KEY_REMINDER_ENABLED = "reminder_enabled"
+private const val KEY_REMINDER_TIME = "reminder_time"
+
+private val DEFAULT_REMINDER_TIME = LocalTime(20, 0)
 
 @Inject
 class SettingsRepository(
@@ -39,5 +44,18 @@ class SettingsRepository(
 
     fun setLanguage(language: AppLanguage) {
         store.putString(KEY_LANGUAGE, language.name)
+    }
+
+    fun isReminderEnabled(): Boolean = store.getString(KEY_REMINDER_ENABLED).toBoolean()
+
+    fun setReminderEnabled(enabled: Boolean) {
+        store.putString(KEY_REMINDER_ENABLED, enabled.toString())
+    }
+
+    fun getReminderTime(): LocalTime =
+        store.getString(KEY_REMINDER_TIME)?.let { LocalTime.parse(it) } ?: DEFAULT_REMINDER_TIME
+
+    fun setReminderTime(time: LocalTime) {
+        store.putString(KEY_REMINDER_TIME, time.toString())
     }
 }

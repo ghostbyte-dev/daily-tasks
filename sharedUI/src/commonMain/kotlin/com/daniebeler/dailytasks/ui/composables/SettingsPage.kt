@@ -35,6 +35,7 @@ import com.daniebeler.dailytasks.resources.theme_light
 import com.daniebeler.dailytasks.settings.AppColors
 import com.daniebeler.dailytasks.settings.AppLanguage
 import com.daniebeler.dailytasks.settings.ThemeMode
+import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -46,6 +47,10 @@ fun SettingsPage(
     onSelectColors: (AppColors) -> Unit,
     language: AppLanguage,
     onSelectLanguage: (AppLanguage) -> Unit,
+    isReminderEnabled: Boolean,
+    onEnableReminder: (Boolean) -> Unit,
+    reminderTime: LocalTime,
+    onSelectReminderTime: (LocalTime) -> Unit,
     onBack: () -> Unit
 ) {
     Scaffold(
@@ -108,6 +113,13 @@ fun SettingsPage(
                         }
                     },
                     onSelect = onSelectLanguage
+                )
+
+                ReminderSetting(
+                    enabled = isReminderEnabled,
+                    onEnabledChange = onEnableReminder,
+                    time = reminderTime,
+                    onTimeChange = onSelectReminderTime
                 )
 
                 WidgetSetting()

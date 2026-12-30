@@ -4,6 +4,10 @@ import ComposeApp
 
 @main
 struct iOSApp: App {
+    init() {
+        MainViewControllerKt.startReminders()
+    }
+
     var body: some Scene {
         WindowGroup {
             ComposeView()

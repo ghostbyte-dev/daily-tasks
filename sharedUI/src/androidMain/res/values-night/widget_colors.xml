@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The neutral colors of the app, for the preview in the widget picker -->
+<resources>
+    <color name="widget_preview_background">#121212</color>
+    <color name="widget_preview_text">#EDEDED</color>
+    <color name="widget_preview_muted">#A3A3A3</color>
+    <color name="widget_preview_primary">#EDEDED</color>
+    <color name="widget_preview_track">#2A2A2A</color>
+</resources>

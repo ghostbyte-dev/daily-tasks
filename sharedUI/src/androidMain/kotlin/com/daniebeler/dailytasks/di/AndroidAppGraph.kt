@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.daniebeler.dailytasks.db.AppDatabase
 import com.daniebeler.dailytasks.utils.DB_NAME
+import com.daniebeler.dailytasks.widget.WidgetUpdater
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
@@ -13,6 +14,8 @@ import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 
 @DependencyGraph(AppScope::class)
 interface AndroidAppGraph : MetroAppComponentProviders, ViewModelGraph {
+
+    val widgetUpdater: WidgetUpdater
 
     /** [context] must be the application context, as it lives as long as the graph. */
     @DependencyGraph.Factory

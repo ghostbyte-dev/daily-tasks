@@ -109,6 +109,8 @@ fun SettingsPage(
                     },
                     onSelect = onSelectLanguage
                 )
+
+                WidgetSetting()
             }
 
             SettingsHeader(onBack = onBack)

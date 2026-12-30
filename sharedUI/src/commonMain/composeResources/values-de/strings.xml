@@ -24,6 +24,9 @@
     <string name="move_to_tomorrow">Auf morgen verschieben</string>
     <string name="move_to_today">Auf heute verschieben</string>
     <string name="overdue_title">Noch offen</string>
+    <string name="overdue_count">%1$d von früher</string>
+    <string name="mark_done">„%1$s“ als erledigt markieren</string>
+    <string name="mark_not_done">„%1$s“ als nicht erledigt markieren</string>
     <string name="overdue_move_all">Alle auf heute</string>
     <string name="yesterday">Gestern</string>
     <string name="days_ago">Vor %1$d Tagen</string>
@@ -48,6 +51,11 @@
     <string name="colors_pink">Pink</string>
     <string name="language">Sprache</string>
     <string name="system_default">System</string>
+    <string name="widget">Widget</string>
+    <string name="widget_setting_title">Startbildschirm-Widget</string>
+    <string name="widget_setting_description">Sieh deine Aufgaben für heute auf dem Startbildschirm und hake sie ab.</string>
+    <string name="widget_add">Hinzufügen</string>
+    <string name="widget_manual">Halte den Startbildschirm gedrückt, wähle Widgets und suche nach Daily Tasks.</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

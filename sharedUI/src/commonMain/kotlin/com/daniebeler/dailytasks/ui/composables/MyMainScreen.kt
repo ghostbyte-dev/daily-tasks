@@ -35,7 +35,7 @@ fun MyMainScreen(
     var sheet by rememberSaveable(stateSaver = MainSheet.Saver) { mutableStateOf(null) }
 
     LifecycleResumeEffect(viewModel) {
-        viewModel.reloadOnNewDay()
+        viewModel.refresh()
         onPauseOrDispose {}
     }
 

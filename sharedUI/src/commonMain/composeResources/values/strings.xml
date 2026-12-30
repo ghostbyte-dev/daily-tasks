@@ -23,6 +23,9 @@
     <string name="move_to_tomorrow">Move to tomorrow</string>
     <string name="move_to_today">Move to today</string>
     <string name="overdue_title">Still open</string>
+    <string name="overdue_count">%1$d from earlier</string>
+    <string name="mark_done">Mark “%1$s” as done</string>
+    <string name="mark_not_done">Mark “%1$s” as not done</string>
     <string name="overdue_move_all">Move all to today</string>
     <string name="yesterday">Yesterday</string>
     <string name="days_ago">%1$d days ago</string>
@@ -47,6 +50,11 @@
     <string name="colors_pink">Pink</string>
     <string name="language">Language</string>
     <string name="system_default">System</string>
+    <string name="widget">Widget</string>
+    <string name="widget_setting_title">Home screen widget</string>
+    <string name="widget_setting_description">See today's tasks on your home screen and check them off.</string>
+    <string name="widget_add">Add</string>
+    <string name="widget_manual">Long-press your home screen, choose Widgets and look for Daily Tasks.</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

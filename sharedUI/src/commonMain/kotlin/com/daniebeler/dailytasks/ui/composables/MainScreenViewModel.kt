@@ -7,9 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.db.Task
 import com.daniebeler.dailytasks.db.isDueOn
-import com.daniebeler.dailytasks.db.lastDueDay
 import com.daniebeler.dailytasks.repository.RoutineRepository
-import com.daniebeler.dailytasks.repository.SettingsRepository
+import com.daniebeler.dailytasks.repository.TaskPlanner
 import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.utils.today
 import com.daniebeler.dailytasks.utils.tomorrow
@@ -27,7 +26,7 @@ import kotlinx.coroutines.sync.withLock
 class MainScreenViewModel(
     private val taskRepository: TaskRepository,
     private val routineRepository: RoutineRepository,
-    private val settingsRepository: SettingsRepository
+    private val taskPlanner: TaskPlanner
 ) : ViewModel() {
 
     var listToday = mutableStateOf<List<Task>>(emptyList())
@@ -42,7 +41,7 @@ class MainScreenViewModel(
     var routines = mutableStateOf<List<Routine>>(emptyList())
         private set
 
-    private val generateMutex = Mutex()
+    private val loadMutex = Mutex()
 
     /** The day the lists were loaded for. */
     var currentDay = mutableStateOf(today())
@@ -55,67 +54,31 @@ class MainScreenViewModel(
     fun loadData() {
         currentDay.value = today()
         viewModelScope.launch {
-            generateDueRoutines()
-            val allRoutines = routineRepository.getAll()
-            val overdue = loadOverdueTasks(allRoutines)
-            listToday.value = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
-            listTomorrow.value = taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
-            listOverdue.value = overdue
-            routines.value = allRoutines
+            loadMutex.withLock {
+                taskPlanner.generateDueRoutines()
+                val allRoutines = routineRepository.getAll()
+                val overdue = taskPlanner.getOverdueTasks()
+                listToday.value = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
+                listTomorrow.value =
+                    taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
+                listOverdue.value = overdue
+                routines.value = allRoutines
+            }
         }
     }
 
-    /** Yesterday's lists are outdated when the app stays in memory overnight. */
-    fun reloadOnNewDay() {
-        if (today() != currentDay.value) loadData()
-    }
-
     /**
-     * Unfinished tasks of earlier days. A missed routine only counts until it is due again, so
-     * that a daily routine doesn't pile up.
+     * Call when the app comes back to the foreground. Meanwhile a new day may have started, or
+     * tasks of today may have been checked off in the widget.
      */
-    private suspend fun loadOverdueTasks(routines: List<Routine>): List<Task> {
-        val today = today().toEpochDays()
-        val routinesById = routines.associateBy { it.id }
-        return taskRepository.getOverdueTasks(settingsRepository.getOverdueSince(today))
-            .filter { task ->
-                if (task.routineId == null) return@filter true
-                val routine = routinesById[task.routineId] ?: return@filter false
-                task.date >= (routine.lastDueDay(today) ?: 0L)
-            }
-    }
-
-    /**
-     * Creates the latest task of every routine that hasn't been generated yet, and the one for
-     * tomorrow, so that it can be planned like any other task. If the app wasn't opened on the
-     * day a routine was due, its task has that earlier date and is overdue.
-     */
-    private suspend fun generateDueRoutines() = generateMutex.withLock {
-        val today = today().toEpochDays()
-        val tomorrow = today + 1
-        var nextOrderToday = taskRepository.getTasksOfToday().size
-        var nextOrderTomorrow = taskRepository.getTasksOfTomorrow().size
-        routineRepository.getAll().forEach { routine ->
-            val dueDays = listOfNotNull(
-                routine.lastDueDay(today),
-                tomorrow.takeIf { routine.isDueOn(it) }
-            )
-            dueDays.filter { it > routine.lastGeneratedDate }.forEach { day ->
-                routineRepository.markGenerated(routine.id, day)
-                taskRepository.storeTask(
-                    Task(
-                        id = 0,
-                        date = day,
-                        name = routine.name,
-                        isCompleted = false,
-                        orderNumber = when (day) {
-                            today -> nextOrderToday++
-                            tomorrow -> nextOrderTomorrow++
-                            else -> 0
-                        },
-                        routineId = routine.id
-                    )
-                )
+    fun refresh() {
+        if (today() != currentDay.value) {
+            loadData()
+            return
+        }
+        viewModelScope.launch {
+            loadMutex.withLock {
+                listToday.value = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
             }
         }
     }
@@ -130,7 +93,7 @@ class MainScreenViewModel(
 
     /** Shows changed routines, and what they changed about tomorrow. */
     private suspend fun reloadRoutines() {
-        generateDueRoutines()
+        taskPlanner.generateDueRoutines()
         listTomorrow.value = taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
             // Close gaps in the order numbers
             .mapIndexed { i, t -> t.copy(orderNumber = i) }

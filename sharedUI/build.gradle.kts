@@ -54,6 +54,8 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.androidx.activity.compose)
             implementation(libs.metrox.android)
+            implementation(libs.androidx.glance.appwidget)
+            implementation(libs.androidx.work.runtime)
         }
 
         iosMain.dependencies {

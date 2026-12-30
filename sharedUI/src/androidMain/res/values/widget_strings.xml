@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Check off today\'s tasks right on your home screen</string>
+    <string name="widget_preview_title">Today</string>
+    <string name="widget_preview_progress">1 of 3 done</string>
+    <string name="widget_preview_task_1">Finish the presentation</string>
+    <string name="widget_preview_task_2">Call the dentist</string>
+    <string name="widget_preview_task_3">Go for a run</string>
+</resources>

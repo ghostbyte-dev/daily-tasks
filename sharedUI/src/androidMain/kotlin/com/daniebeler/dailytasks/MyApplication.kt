@@ -2,6 +2,7 @@ package com.daniebeler.dailytasks
 
 import android.app.Application
 import com.daniebeler.dailytasks.di.AndroidAppGraph
+import com.daniebeler.dailytasks.widget.WidgetUpdater
 import dev.zacsweers.metro.createGraphFactory
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.android.MetroApplication
@@ -15,4 +16,12 @@ class MyApplication : Application(), MetroApplication {
 
     override val appComponentProviders: MetroAppComponentProviders
         get() = appGraph
+
+    val widgetUpdater: WidgetUpdater
+        get() = appGraph.widgetUpdater
+
+    override fun onCreate() {
+        super.onCreate()
+        widgetUpdater.start()
+    }
 }

@@ -23,6 +23,11 @@ class TaskRepository(
         return taskDao.getUnfinishedTasksBefore(today().toEpochDays())
     }
 
+    /** Whether there are tasks of any day. */
+    suspend fun hasTasks(): Boolean {
+        return taskDao.hasTasks()
+    }
+
     suspend fun storeTask(task: Task): Long {
         return taskDao.insertTask(task)
     }

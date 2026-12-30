@@ -21,6 +21,9 @@ interface TaskDao {
     )
     suspend fun getUnfinishedTasksBefore(day: Long): List<Task>
 
+    @Query("SELECT EXISTS(SELECT 1 FROM tasks)")
+    suspend fun hasTasks(): Boolean
+
     @Query("UPDATE tasks SET isCompleted = :isCompleted WHERE id = :id")
     suspend fun updateTask(id: Long, isCompleted: Boolean)
 

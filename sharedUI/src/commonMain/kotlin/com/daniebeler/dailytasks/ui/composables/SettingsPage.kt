@@ -21,8 +21,13 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.colors
@@ -55,7 +60,11 @@ fun SettingsPage(
     onSelectReminderTime: (LocalTime) -> Unit,
     onBack: () -> Unit
 ) {
+    var showHowItWorks by rememberSaveable { mutableStateOf(false) }
+
     Scaffold(
+        // Screen readers shouldn't reach the page behind the open sheet
+        modifier = if (showHowItWorks) Modifier.clearAndSetSemantics {} else Modifier,
         // The page draws behind the status and navigation bar itself
         contentWindowInsets = ScaffoldDefaults.contentWindowInsets
             .only(WindowInsetsSides.Horizontal)
@@ -74,6 +83,8 @@ fun SettingsPage(
                     .padding(start = 20.dp, end = 20.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(24.dp)
             ) {
+                HowItWorksSetting(onClick = { showHowItWorks = true })
+
                 ChoiceSetting(
                     title = stringResource(Res.string.theme),
                     options = ThemeMode.entries,
@@ -139,6 +150,10 @@ fun SettingsPage(
 
             SettingsHeader(onBack = onBack)
         }
+    }
+
+    if (showHowItWorks) {
+        HowItWorksSheet(onDismiss = { showHowItWorks = false })
     }
 }
 

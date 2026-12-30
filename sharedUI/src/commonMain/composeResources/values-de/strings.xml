@@ -65,6 +65,18 @@
     <string name="reminder_not_allowed">Daily Tasks darf keine Mitteilungen senden.</string>
     <string name="reminder_allow">Erlauben</string>
     <string name="reminder_text">Was möchtest du morgen erledigen?</string>
+    <string name="how_it_works">So funktioniert’s</string>
+    <string name="how_it_works_setting_description">Die einfache Methode hinter Daily Tasks.</string>
+    <string name="how_it_works_plan_title">Am Abend planen</string>
+    <string name="how_it_works_plan_text">Schreib auf, was morgen am wichtigsten ist.</string>
+    <string name="how_it_works_order_title">Sortieren</string>
+    <string name="how_it_works_order_text">Die wichtigste Aufgabe kommt zuerst.</string>
+    <string name="how_it_works_focus_title">Eine nach der anderen</string>
+    <string name="how_it_works_focus_text">Beginne ganz oben und erledige eine Aufgabe, bevor du mit der nächsten anfängst.</string>
+    <string name="how_it_works_move_title">Offenes verschieben</string>
+    <string name="how_it_works_move_text">Was du nicht schaffst, kannst du auf den nächsten Tag verschieben.</string>
+    <string name="how_it_works_about">Daily Tasks basiert lose auf der Ivy-Lee-Methode, einer Produktivitätsroutine aus der Zeit um 1918.</string>
+    <string name="how_it_works_learn_more">Mehr erfahren</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

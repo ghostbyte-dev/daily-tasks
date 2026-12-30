@@ -42,6 +42,10 @@ class MainScreenViewModel(
     var routines by mutableStateOf<List<Routine>>(emptyList())
         private set
 
+    /** Whether there are no tasks of any day yet. False until that is known. */
+    var isNewUser by mutableStateOf(false)
+        private set
+
     private val loadMutex = Mutex()
 
     /** The day the lists were loaded for. Changes to them have to use it instead of today(). */
@@ -57,6 +61,7 @@ class MainScreenViewModel(
             loadMutex.withLock {
                 val day = today()
                 taskPlanner.generateDueRoutines()
+                val hasTasks = taskRepository.hasTasks()
                 val allRoutines = routineRepository.getAll()
                 val overdue = taskPlanner.getOverdueTasks()
                 val tasksToday = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
@@ -68,6 +73,7 @@ class MainScreenViewModel(
                 listTomorrow = tasksTomorrow
                 listOverdue = overdue
                 routines = allRoutines
+                isNewUser = !hasTasks
             }
         }
     }
@@ -129,6 +135,7 @@ class MainScreenViewModel(
                     orderNumber = tasksFor(isForToday).size
                 )
                 val id = taskRepository.storeTask(task)
+                isNewUser = false
                 setTasksFor(isForToday, tasksFor(isForToday) + task.copy(id = id))
             }
         }

@@ -71,7 +71,11 @@ fun TodayPage(
 
             if (tasks.isEmpty()) {
                 item {
-                    EmptyTasks(stringResource(Res.string.nothing_planned))
+                    EmptyTasks(stringResource(Res.string.nothing_planned)) {
+                        if (viewModel.isNewUser) {
+                            HowItWorksLink(onClick = { onOpenSheet(MainSheet.HowItWorks) })
+                        }
+                    }
                 }
             } else {
                 itemsIndexed(

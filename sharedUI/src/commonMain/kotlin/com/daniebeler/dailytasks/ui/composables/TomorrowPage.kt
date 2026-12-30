@@ -52,7 +52,11 @@ fun TomorrowPage(
 
             if (tasks.isEmpty()) {
                 item {
-                    EmptyTasks(stringResource(Res.string.nothing_planned_tomorrow))
+                    EmptyTasks(stringResource(Res.string.nothing_planned_tomorrow)) {
+                        if (viewModel.isNewUser) {
+                            HowItWorksLink(onClick = { onOpenSheet(MainSheet.HowItWorks) })
+                        }
+                    }
                 }
             } else {
                 itemsIndexed(

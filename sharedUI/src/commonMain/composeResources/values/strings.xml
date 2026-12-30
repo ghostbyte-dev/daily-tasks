@@ -64,6 +64,18 @@
     <string name="reminder_not_allowed">Notifications aren't allowed for Daily Tasks.</string>
     <string name="reminder_allow">Allow</string>
     <string name="reminder_text">What do you want to get done tomorrow?</string>
+    <string name="how_it_works">How it works</string>
+    <string name="how_it_works_setting_description">The simple method behind Daily Tasks.</string>
+    <string name="how_it_works_plan_title">Plan in the evening</string>
+    <string name="how_it_works_plan_text">Write down what matters most for tomorrow.</string>
+    <string name="how_it_works_order_title">Put it in order</string>
+    <string name="how_it_works_order_text">The most important task goes first.</string>
+    <string name="how_it_works_focus_title">One at a time</string>
+    <string name="how_it_works_focus_text">Start at the top and finish a task before moving on to the next.</string>
+    <string name="how_it_works_move_title">Move on what's left</string>
+    <string name="how_it_works_move_text">Unfinished tasks can move to the next day.</string>
+    <string name="how_it_works_about">Daily Tasks is loosely based on the Ivy Lee method, a productivity routine from around 1918. Take from it what works for you.</string>
+    <string name="how_it_works_learn_more">Learn more</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

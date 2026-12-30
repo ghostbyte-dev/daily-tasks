@@ -11,6 +11,7 @@ sealed interface MainSheet {
     data class EditTask(val id: Long) : MainSheet
     data object NewRoutine : MainSheet
     data class EditRoutine(val id: Long) : MainSheet
+    data object HowItWorks : MainSheet
 
     companion object {
         /** Keeps the open sheet, for example when the screen is rotated. */
@@ -22,6 +23,7 @@ sealed interface MainSheet {
                     is EditTask -> "editTask:${sheet.id}"
                     NewRoutine -> "newRoutine:"
                     is EditRoutine -> "editRoutine:${sheet.id}"
+                    HowItWorks -> "howItWorks:"
                 }
             },
             restore = { saved ->
@@ -31,6 +33,7 @@ sealed interface MainSheet {
                     "editTask" -> EditTask(value.toLong())
                     "newRoutine" -> NewRoutine
                     "editRoutine" -> EditRoutine(value.toLong())
+                    "howItWorks" -> HowItWorks
                     else -> null
                 }
             }
@@ -67,6 +70,8 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
                     )
                 }
             }
+
+            MainSheet.HowItWorks -> HowItWorksSheet(onDismiss = onDismiss)
 
             MainSheet.NewRoutine -> RoutineBottomSheet(
                 onDismiss = onDismiss,

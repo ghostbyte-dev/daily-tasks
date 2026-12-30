@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -25,10 +24,10 @@ fun TodayPage(
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
-    val tasks by viewModel.listToday
+    val tasks = viewModel.listToday
 
-    val today by viewModel.currentDay
-    val overdueTasks by viewModel.listOverdue
+    val today = viewModel.currentDay
+    val overdueTasks = viewModel.listOverdue
 
     val doneCount = tasks.count { it.isCompleted }
 

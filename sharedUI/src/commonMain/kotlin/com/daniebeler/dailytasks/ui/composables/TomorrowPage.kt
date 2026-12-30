@@ -7,7 +7,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -27,8 +26,8 @@ fun TomorrowPage(
 ) {
     val lazyListState = rememberLazyListState()
     val pagePadding = pagePadding()
-    val today by viewModel.currentDay
-    val tasks by viewModel.listTomorrow
+    val today = viewModel.currentDay
+    val tasks = viewModel.listTomorrow
     val reorderableState = rememberReorderableLazyListState(
         lazyListState, scrollThresholdPadding = pagePadding
     ) { from, to ->

@@ -9,7 +9,7 @@ data class Task(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val date: Long,
     val name: String,
-    var isCompleted: Boolean,
-    var orderNumber: Int = 0,
+    val isCompleted: Boolean,
+    val orderNumber: Int = 0,
     val routineId: Long? = null
 )

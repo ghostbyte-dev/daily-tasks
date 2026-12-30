@@ -1,7 +1,6 @@
 package com.daniebeler.dailytasks.ui.composables
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.Saver
 
@@ -49,9 +48,9 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
             )
 
             is MainSheet.EditTask -> {
-                val today by viewModel.listToday
-                val tomorrow by viewModel.listTomorrow
-                val overdue by viewModel.listOverdue
+                val today = viewModel.listToday
+                val tomorrow = viewModel.listTomorrow
+                val overdue = viewModel.listOverdue
                 (today + tomorrow + overdue).firstOrNull { it.id == sheet.id }?.let { task ->
                     EditTaskBottomSheet(
                         initialName = task.name,
@@ -74,7 +73,7 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
             )
 
             is MainSheet.EditRoutine -> {
-                val routines by viewModel.routines
+                val routines = viewModel.routines
                 routines.firstOrNull { it.id == sheet.id }?.let { routine ->
                     RoutineBottomSheet(
                         initialName = routine.name,

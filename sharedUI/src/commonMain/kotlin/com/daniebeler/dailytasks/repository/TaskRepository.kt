@@ -32,7 +32,7 @@ class TaskRepository(
     }
 
     suspend fun updateTaskOrder(id: Long, orderNumber: Int) {
-        taskDao.updateTaskText(id, orderNumber)
+        taskDao.updateTaskOrder(id, orderNumber)
     }
 
     suspend fun updateTaskText(id: Long, text: String) {
@@ -40,9 +40,6 @@ class TaskRepository(
     }
 
     suspend fun deleteTask(id: Long) {
-        val taskToDelete = taskDao.getTaskById(id)
-        taskToDelete?.let {
-            taskDao.deleteTask(taskToDelete)
-        }
+        taskDao.deleteTask(id)
     }
 }

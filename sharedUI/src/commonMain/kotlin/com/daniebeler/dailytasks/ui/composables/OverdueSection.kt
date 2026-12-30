@@ -154,7 +154,7 @@ private fun OverdueRow(
             Text(
                 text = task.name,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
                 color = if (task.isCompleted) colors.warning else colors.warningText,
                 textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null
             )

@@ -12,10 +12,11 @@ import org.jetbrains.compose.resources.Font
 @Composable
 internal fun appTypography(): Typography {
     val normal = Font(Res.font.geist_variable, weight = FontWeight.Normal)
+    val semiBold = Font(Res.font.geist_variable, weight = FontWeight.SemiBold)
     val bold = Font(Res.font.geist_variable, weight = FontWeight.Bold)
 
-    return remember(normal, bold) {
-        val geist = FontFamily(normal, bold)
+    return remember(normal, semiBold, bold) {
+        val geist = FontFamily(normal, semiBold, bold)
         val base = Typography()
         Typography(
             displayLarge = base.displayLarge.copy(fontFamily = geist),

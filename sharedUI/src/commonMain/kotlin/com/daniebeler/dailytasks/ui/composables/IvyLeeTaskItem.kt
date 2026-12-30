@@ -1,5 +1,7 @@
 package com.daniebeler.dailytasks.ui.composables
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -10,11 +12,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.daniebeler.dailytasks.ui.theme.success
 
 /** Without [onCheckedChange] the task can't be checked off, and there is no checkbox. */
 @Composable
@@ -25,6 +30,14 @@ fun IvyLeeTaskItem(
     onClick: () -> Unit,
     onCheckedChange: ((Boolean) -> Unit)?
 ) {
+    val colors = MaterialTheme.colorScheme
+    // Fades along with the checkbox
+    val nameColor by animateColorAsState(
+        targetValue = if (isCompleted) colors.success else colors.onSurface,
+        animationSpec = tween(150),
+        label = "name"
+    )
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -45,9 +58,10 @@ fun IvyLeeTaskItem(
             text = name,
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = if (isCompleted) MaterialTheme.colorScheme.onSurfaceVariant
-            else MaterialTheme.colorScheme.onSurface,
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = nameColor,
             textDecoration = if (isCompleted) TextDecoration.LineThrough else null
         )
         if (isRoutine) {

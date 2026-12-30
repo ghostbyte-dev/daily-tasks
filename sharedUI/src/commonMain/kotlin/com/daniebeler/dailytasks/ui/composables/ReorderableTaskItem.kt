@@ -45,7 +45,11 @@ fun LazyItemScope.ReorderableTaskItem(
                     isCompleted = task.isCompleted,
                     isRoutine = viewModel.isRoutine(task),
                     onClick = onEdit,
-                    completeItem = { viewModel.updateTask(task.id, !task.isCompleted) })
+                    // Tasks of tomorrow are only planned, not done yet
+                    onCheckedChange = if (isForToday) {
+                        { viewModel.updateTask(task.id, it) }
+                    } else null
+                )
             }
         }
     }

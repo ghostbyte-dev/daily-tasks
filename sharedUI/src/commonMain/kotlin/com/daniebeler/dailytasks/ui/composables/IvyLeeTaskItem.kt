@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -15,20 +16,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 
+/** Without [onCheckedChange] the task can't be checked off, and there is no checkbox. */
 @Composable
 fun IvyLeeTaskItem(
     name: String,
     isCompleted: Boolean,
     isRoutine: Boolean,
     onClick: () -> Unit,
-    completeItem: () -> Unit
+    onCheckedChange: ((Boolean) -> Unit)?
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            // The touch target of the checkbox adds another 10 dp at the end
-            .padding(start = 20.dp, end = 10.dp, top = 12.dp, bottom = 12.dp),
+            .padding(
+                start = 20.dp,
+                // The touch target of the checkbox adds another 10 dp
+                end = if (onCheckedChange != null) 10.dp else 20.dp,
+                top = 12.dp,
+                bottom = 12.dp
+            )
+            // As high as with a checkbox
+            .heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -44,9 +53,8 @@ fun IvyLeeTaskItem(
         if (isRoutine) {
             RoutineIcon(Modifier.size(18.dp))
         }
-        TaskCheckbox(
-            checked = isCompleted,
-            onCheckedChange = { completeItem() }
-        )
+        if (onCheckedChange != null) {
+            TaskCheckbox(checked = isCompleted, onCheckedChange = onCheckedChange)
+        }
     }
 }

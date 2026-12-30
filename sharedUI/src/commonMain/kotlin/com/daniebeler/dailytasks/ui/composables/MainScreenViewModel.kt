@@ -156,12 +156,16 @@ class MainScreenViewModel(
         }
     }
 
-    /** Moves a task of today to the end of tomorrow's list and names it [name]. */
+    /**
+     * Moves a task of today to the end of tomorrow's list and names it [name]. A finished task is
+     * open again, as tasks of tomorrow can't be checked off.
+     */
     fun moveToTomorrow(id: Long, name: String) {
         val task = listToday.firstOrNull { it.id == id } ?: return
         val moved = task.copy(
             name = name,
             date = currentDay.toEpochDays() + 1,
+            isCompleted = false,
             orderNumber = listTomorrow.size
         )
         // Close the gap in the order numbers

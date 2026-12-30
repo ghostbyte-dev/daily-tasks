@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The neutral backgrounds of the app. The splash screen ignores colors that aren't resources. -->
+    <color name="splash_light">#F5F5F3</color>
+    <color name="splash_dark">#121212</color>
+
+    <!-- For the splash screen if the app doesn't follow the system. See SystemAppearance.android.kt. -->
+    <style name="Theme.Splash.Light" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_light</item>
+    </style>
+    <style name="Theme.Splash.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/splash_dark</item>
+    </style>
+</resources>

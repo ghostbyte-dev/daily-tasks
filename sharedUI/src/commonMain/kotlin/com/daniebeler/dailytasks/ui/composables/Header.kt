@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -32,15 +31,12 @@ import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import androidx.compose.ui.unit.dp
 import com.daniebeler.dailytasks.resources.Res
+import com.daniebeler.dailytasks.resources.day_date
 import com.daniebeler.dailytasks.resources.day_names
 import com.daniebeler.dailytasks.resources.month_names
 import com.daniebeler.dailytasks.resources.today
 import com.daniebeler.dailytasks.resources.tomorrow
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.format.DayOfWeekNames
-import kotlinx.datetime.format.MonthNames
-import kotlinx.datetime.format.Padding
-import kotlinx.datetime.format.char
 
 private val HeaderHeight = 120.dp
 
@@ -105,20 +101,17 @@ private fun DayHeader(
 ) {
     val dayNames = stringArrayResource(Res.array.day_names)
     val monthNames = stringArrayResource(Res.array.month_names)
-    val dateFormat = remember(dayNames, monthNames) {
-        // e.g. "Sunday, December 27"
-        LocalDate.Format {
-            dayOfWeek(DayOfWeekNames(dayNames))
-            chars(", ")
-            monthName(MonthNames(monthNames))
-            char(' ')
-            day(padding = Padding.NONE)
-        }
-    }
+    // The order of the parts depends on the language
+    val subtitle = stringResource(
+        Res.string.day_date,
+        dayNames[date.dayOfWeek.ordinal],
+        monthNames[date.month.ordinal],
+        date.day
+    )
 
     PageHeader(
         title = title,
-        subtitle = dateFormat.format(date),
+        subtitle = subtitle,
         modifier = modifier,
         actions = {
             if (onNewTask != null) {

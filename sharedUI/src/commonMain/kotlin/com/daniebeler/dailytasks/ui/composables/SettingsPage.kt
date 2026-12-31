@@ -42,6 +42,7 @@ import com.daniebeler.dailytasks.resources.theme_light
 import com.daniebeler.dailytasks.settings.AppColors
 import com.daniebeler.dailytasks.settings.AppLanguage
 import com.daniebeler.dailytasks.settings.ThemeMode
+import com.daniebeler.dailytasks.ui.theme.dynamicColorScheme
 import kotlinx.datetime.LocalTime
 import org.jetbrains.compose.resources.stringResource
 
@@ -99,10 +100,15 @@ fun SettingsPage(
                     onSelect = onSelectThemeMode
                 )
 
+                // Without dynamic colors, Material would be the same as Neutral
+                val hasDynamicColors = dynamicColorScheme(darkTheme = false) != null
                 ChoiceSetting(
                     title = stringResource(Res.string.colors),
-                    options = AppColors.entries,
-                    selected = colors,
+                    options = if (hasDynamicColors) AppColors.entries
+                    else AppColors.entries - AppColors.MATERIAL,
+                    selected = if (!hasDynamicColors && colors == AppColors.MATERIAL) {
+                        AppColors.NEUTRAL
+                    } else colors,
                     label = { option ->
                         when (option) {
                             AppColors.MATERIAL -> stringResource(Res.string.colors_material)

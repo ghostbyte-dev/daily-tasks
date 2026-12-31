@@ -65,6 +65,8 @@
     <string name="how_it_works_move_text">Was du nicht schaffst, kannst du auf den nächsten Tag verschieben.</string>
     <string name="how_it_works_about">Daily Tasks basiert lose auf der Ivy-Lee-Methode, einer Produktivitätsroutine aus der Zeit um 1918.</string>
     <string name="how_it_works_learn_more">Mehr erfahren</string>
+    <!-- Day of the week, month, day of the month -->
+    <string name="day_date">%1$s, %3$d. %2$s</string>
     <string-array name="day_names">
         <item>Montag</item>
         <item>Dienstag</item>

@@ -64,6 +64,8 @@
     <string name="how_it_works_move_text">Unfinished tasks can move to the next day.</string>
     <string name="how_it_works_about">Daily Tasks is loosely based on the Ivy Lee method, a productivity routine from around 1918. Take from it what works for you.</string>
     <string name="how_it_works_learn_more">Learn more</string>
+    <!-- Day of the week, month, day of the month -->
+    <string name="day_date">%1$s, %2$s %3$d</string>
     <string-array name="day_names">
         <item>Monday</item>
         <item>Tuesday</item>

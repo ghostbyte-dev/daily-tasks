@@ -18,8 +18,8 @@ struct DayTasks {
 
 /// Reads and changes the database of the app, which is in the shared app group.
 ///
-/// The Kotlin code isn't available in the widget. The rules for routines and overdue tasks are the
-/// same as in TaskPlanner.kt, and the tables are those of Task.kt and Routine.kt.
+/// The Kotlin code isn't available in the widget. The queries are the same as in TaskDao.kt, and
+/// the table is that of Task.kt.
 final class TaskStore {
     static let appGroup = "group.com.daniebeler.dailytasks"
 
@@ -29,7 +29,7 @@ final class TaskStore {
     init?() {
         guard let container = FileManager.default
             .containerURL(forSecurityApplicationGroupIdentifier: Self.appGroup) else { return nil }
-        let path = container.appendingPathComponent("daily_tasks").path
+        let path = container.appendingPathComponent("daily_tasks_v3").path
 
         var connection: OpaquePointer?
         guard sqlite3_open_v2(path, &connection, SQLITE_OPEN_READWRITE, nil) == SQLITE_OK,
@@ -67,19 +67,8 @@ final class TaskStore {
             ))
         }
 
-        // A missed routine only counts until it is due again
         query(
-            """
-            SELECT COUNT(*) FROM tasks LEFT JOIN routines ON routines.id = tasks.routineId
-            WHERE tasks.isCompleted = 0 AND tasks.date < ?1 AND (
-                tasks.routineId IS NULL OR (
-                    routines.id IS NOT NULL AND (
-                        ?1 < routines.startDate OR tasks.date >=
-                            ?1 - (?1 - routines.startDate) % routines.intervalDays
-                    )
-                )
-            )
-            """,
+            "SELECT COUNT(*) FROM tasks WHERE isCompleted = 0 AND date < ?",
             [day]
         ) { row in
             result.overdueCount = Int(sqlite3_column_int(row, 0))
@@ -89,46 +78,6 @@ final class TaskStore {
 
     func setCompleted(_ isCompleted: Bool, taskId: Int64) {
         execute("UPDATE tasks SET isCompleted = ? WHERE id = ?", [isCompleted ? 1 : 0, taskId])
-    }
-
-    /// Creates the tasks of routines that are due today, were missed, or are due tomorrow, unless
-    /// the app already did.
-    func generateDueRoutines(today: Int64) {
-        // Locks the database, so that the app can't create the same tasks meanwhile
-        guard execute("BEGIN IMMEDIATE") else { return }
-
-        var routines: [(id: Int64, interval: Int64, start: Int64, lastGenerated: Int64)] = []
-        query("SELECT id, intervalDays, startDate, lastGeneratedDate FROM routines") { row in
-            routines.append((
-                sqlite3_column_int64(row, 0), sqlite3_column_int64(row, 1),
-                sqlite3_column_int64(row, 2), sqlite3_column_int64(row, 3)
-            ))
-        }
-
-        var succeeded = true
-        for routine in routines where routine.interval > 0 {
-            var dueDays: [Int64] = []
-            if today >= routine.start {
-                dueDays.append(today - (today - routine.start) % routine.interval)
-            }
-            let tomorrow = today + 1
-            if tomorrow >= routine.start, (tomorrow - routine.start) % routine.interval == 0 {
-                dueDays.append(tomorrow)
-            }
-            for day in dueDays where day > routine.lastGenerated {
-                succeeded = succeeded && execute(
-                    """
-                    INSERT INTO tasks (date, name, isCompleted, orderNumber, routineId)
-                    SELECT ?1, name, 0, (SELECT COUNT(*) FROM tasks WHERE date = ?1), id
-                    FROM routines WHERE id = ?2
-                    """,
-                    [day, routine.id]
-                ) && execute(
-                    "UPDATE routines SET lastGeneratedDate = ? WHERE id = ?", [day, routine.id]
-                )
-            }
-        }
-        execute(succeeded ? "COMMIT" : "ROLLBACK")
     }
 
     private func query(
@@ -142,14 +91,13 @@ final class TaskStore {
         while sqlite3_step(statement) == SQLITE_ROW { onRow(statement) }
     }
 
-    @discardableResult
-    private func execute(_ sql: String, _ arguments: [Int64] = []) -> Bool {
+    private func execute(_ sql: String, _ arguments: [Int64] = []) {
         var statement: OpaquePointer?
         defer { sqlite3_finalize(statement) }
         guard sqlite3_prepare_v2(database, sql, -1, &statement, nil) == SQLITE_OK,
-              let statement else { return false }
+              let statement else { return }
         bind(arguments, to: statement)
-        return sqlite3_step(statement) == SQLITE_DONE
+        sqlite3_step(statement)
     }
 
     private func bind(_ arguments: [Int64], to statement: OpaquePointer) {

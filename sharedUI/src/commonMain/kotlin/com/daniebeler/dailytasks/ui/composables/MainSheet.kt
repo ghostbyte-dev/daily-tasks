@@ -9,8 +9,6 @@ sealed interface MainSheet {
     /** [day] is an epoch day, so that it stays the same when a new day starts meanwhile. */
     data class NewTask(val day: Long) : MainSheet
     data class EditTask(val id: Long) : MainSheet
-    data object NewRoutine : MainSheet
-    data class EditRoutine(val id: Long) : MainSheet
     data object HowItWorks : MainSheet
 
     companion object {
@@ -21,8 +19,6 @@ sealed interface MainSheet {
                     null -> ""
                     is NewTask -> "newTask:${sheet.day}"
                     is EditTask -> "editTask:${sheet.id}"
-                    NewRoutine -> "newRoutine:"
-                    is EditRoutine -> "editRoutine:${sheet.id}"
                     HowItWorks -> "howItWorks:"
                 }
             },
@@ -31,8 +27,6 @@ sealed interface MainSheet {
                 when (saved.substringBefore(':')) {
                     "newTask" -> NewTask(value.toLong())
                     "editTask" -> EditTask(value.toLong())
-                    "newRoutine" -> NewRoutine
-                    "editRoutine" -> EditRoutine(value.toLong())
                     "howItWorks" -> HowItWorks
                     else -> null
                 }
@@ -72,26 +66,6 @@ fun MainSheetContent(sheet: MainSheet, viewModel: MainScreenViewModel, onDismiss
             }
 
             MainSheet.HowItWorks -> HowItWorksSheet(onDismiss = onDismiss)
-
-            MainSheet.NewRoutine -> RoutineBottomSheet(
-                onDismiss = onDismiss,
-                onSave = { name, interval -> viewModel.addRoutine(name, interval) }
-            )
-
-            is MainSheet.EditRoutine -> {
-                val routines = viewModel.routines
-                routines.firstOrNull { it.id == sheet.id }?.let { routine ->
-                    RoutineBottomSheet(
-                        initialName = routine.name,
-                        initialInterval = routine.intervalDays,
-                        onDismiss = onDismiss,
-                        onSave = { name, interval ->
-                            viewModel.updateRoutine(routine.id, name, interval)
-                        },
-                        onDelete = { viewModel.deleteRoutine(routine.id) }
-                    )
-                }
-            }
         }
     }
 }

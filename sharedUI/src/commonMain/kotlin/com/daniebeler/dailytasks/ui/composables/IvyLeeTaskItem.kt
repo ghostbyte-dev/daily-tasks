@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import com.daniebeler.dailytasks.ui.theme.success
 fun IvyLeeTaskItem(
     name: String,
     isCompleted: Boolean,
-    isRoutine: Boolean,
     onClick: () -> Unit,
     onCheckedChange: ((Boolean) -> Unit)?
 ) {
@@ -64,9 +62,6 @@ fun IvyLeeTaskItem(
             color = nameColor,
             textDecoration = if (isCompleted) TextDecoration.LineThrough else null
         )
-        if (isRoutine) {
-            RoutineIcon(Modifier.size(18.dp))
-        }
         if (onCheckedChange != null) {
             TaskCheckbox(checked = isCompleted, onCheckedChange = onCheckedChange)
         }

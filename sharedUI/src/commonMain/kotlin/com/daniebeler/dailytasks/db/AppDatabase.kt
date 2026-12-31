@@ -7,13 +7,12 @@ import androidx.room.RoomDatabaseConstructor
 import com.daniebeler.dailytasks.utils.DB_VERSION
 
 @Database(
-    entities = [Task::class, Routine::class],
+    entities = [Task::class],
     version = DB_VERSION
 )
 @ConstructedBy(AppDatabaseConstructor::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun taskDao(): TaskDao
-    abstract fun routineDao(): RoutineDao
 }
 
 // Room generates the actual implementations

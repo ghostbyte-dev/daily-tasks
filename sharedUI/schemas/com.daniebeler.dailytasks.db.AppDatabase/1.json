@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "5102940613bfbc9505010ad69dabbc30",
+    "identityHash": "58f6dc101809c1231a553420fe20d9bd",
     "entities": [
       {
         "tableName": "tasks",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `date` INTEGER NOT NULL, `name` TEXT NOT NULL, `isCompleted` INTEGER NOT NULL, `orderNumber` INTEGER NOT NULL, `routineId` INTEGER)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `date` INTEGER NOT NULL, `name` TEXT NOT NULL, `isCompleted` INTEGER NOT NULL, `orderNumber` INTEGER NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -37,53 +37,6 @@
             "columnName": "orderNumber",
             "affinity": "INTEGER",
             "notNull": true
-          },
-          {
-            "fieldPath": "routineId",
-            "columnName": "routineId",
-            "affinity": "INTEGER"
-          }
-        ],
-        "primaryKey": {
-          "autoGenerate": true,
-          "columnNames": [
-            "id"
-          ]
-        }
-      },
-      {
-        "tableName": "routines",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `intervalDays` INTEGER NOT NULL, `startDate` INTEGER NOT NULL, `lastGeneratedDate` INTEGER NOT NULL)",
-        "fields": [
-          {
-            "fieldPath": "id",
-            "columnName": "id",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "name",
-            "columnName": "name",
-            "affinity": "TEXT",
-            "notNull": true
-          },
-          {
-            "fieldPath": "intervalDays",
-            "columnName": "intervalDays",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "startDate",
-            "columnName": "startDate",
-            "affinity": "INTEGER",
-            "notNull": true
-          },
-          {
-            "fieldPath": "lastGeneratedDate",
-            "columnName": "lastGeneratedDate",
-            "affinity": "INTEGER",
-            "notNull": true
           }
         ],
         "primaryKey": {
@@ -96,7 +49,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5102940613bfbc9505010ad69dabbc30')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '58f6dc101809c1231a553420fe20d9bd')"
     ]
   }
 }

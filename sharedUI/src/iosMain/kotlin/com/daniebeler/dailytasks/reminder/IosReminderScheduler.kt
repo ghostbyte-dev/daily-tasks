@@ -2,7 +2,7 @@ package com.daniebeler.dailytasks.reminder
 
 import com.daniebeler.dailytasks.db.AppDatabase
 import com.daniebeler.dailytasks.repository.SettingsRepository
-import com.daniebeler.dailytasks.repository.TaskPlanner
+import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.plan_tomorrow
 import com.daniebeler.dailytasks.resources.reminder_text
@@ -55,7 +55,7 @@ private const val SCHEDULED_DAYS = 30
 class IosReminderScheduler(
     private val database: AppDatabase,
     private val settingsRepository: SettingsRepository,
-    private val taskPlanner: TaskPlanner
+    private val taskRepository: TaskRepository
 ) : ReminderScheduler {
 
     private val center = UNUserNotificationCenter.currentNotificationCenter()
@@ -84,7 +84,7 @@ class IosReminderScheduler(
         }
         val time = settingsRepository.getReminderTime()
         val today = today()
-        val firstDay = if (taskPlanner.isTomorrowPlanned()) 1 else 0
+        val firstDay = if (taskRepository.isTomorrowPlanned()) 1 else 0
         val content = UNMutableNotificationContent().apply {
             setTitle(getString(Res.string.plan_tomorrow))
             setBody(getString(Res.string.reminder_text))

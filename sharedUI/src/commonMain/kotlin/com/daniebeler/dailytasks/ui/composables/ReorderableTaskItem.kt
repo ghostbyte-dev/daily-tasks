@@ -43,7 +43,6 @@ fun LazyItemScope.ReorderableTaskItem(
                 IvyLeeTaskItem(
                     name = task.name,
                     isCompleted = task.isCompleted,
-                    isRoutine = viewModel.isRoutine(task),
                     onClick = onEdit,
                     // Tasks of tomorrow are only planned, not done yet
                     onCheckedChange = if (isForToday) {

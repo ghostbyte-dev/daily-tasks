@@ -48,7 +48,7 @@ import org.jetbrains.compose.resources.stringResource
 class SheetAction(val label: String, val icon: ImageVector, val onClick: (name: String) -> Unit)
 
 /**
- * Sheet to create or edit something with a name. [content] is shown below the name.
+ * Sheet to create or edit something with a name.
  *
  * Has to be placed on top of the page. Without [onDelete] it is for something new, so it opens
  * the keyboard right away.
@@ -61,9 +61,7 @@ fun NameBottomSheet(
     onSave: (String) -> Unit,
     initialName: String = "",
     onDelete: (() -> Unit)? = null,
-    saveOnDone: Boolean = true,
-    action: SheetAction? = null,
-    content: (@Composable () -> Unit)? = null
+    action: SheetAction? = null
 ) {
     val colors = MaterialTheme.colorScheme
     val scope = rememberCoroutineScope()
@@ -127,9 +125,7 @@ fun NameBottomSheet(
                     capitalization = KeyboardCapitalization.Sentences,
                     imeAction = ImeAction.Done
                 ),
-                // The default action closes the keyboard
-                keyboardActions = if (saveOnDone) KeyboardActions(onDone = { submit() })
-                else KeyboardActions.Default,
+                keyboardActions = KeyboardActions(onDone = { submit() }),
                 shape = MaterialTheme.shapes.extraLarge,
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedContainerColor = colors.surfaceContainerLow,
@@ -137,8 +133,6 @@ fun NameBottomSheet(
                     unfocusedBorderColor = colors.outlineVariant
                 )
             )
-
-            content?.invoke()
 
             if (action != null) {
                 PillButton(

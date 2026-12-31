@@ -9,7 +9,7 @@ import android.content.Context
 import android.content.Intent
 import com.daniebeler.dailytasks.MainActivity
 import com.daniebeler.dailytasks.repository.SettingsRepository
-import com.daniebeler.dailytasks.repository.TaskPlanner
+import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.resources.Res
 import com.daniebeler.dailytasks.resources.plan_tomorrow
 import com.daniebeler.dailytasks.resources.reminder
@@ -38,7 +38,7 @@ private const val WINDOW_MILLIS = 10 * 60 * 1000L
 class AndroidReminderScheduler(
     private val context: Context,
     private val settingsRepository: SettingsRepository,
-    private val taskPlanner: TaskPlanner
+    private val taskRepository: TaskRepository
 ) : ReminderScheduler {
 
     override fun update() {
@@ -75,7 +75,7 @@ class AndroidReminderScheduler(
     suspend fun show(day: Long) {
         // An alarm that comes after midnight would be about the wrong day
         if (!settingsRepository.isReminderEnabled() || day != today().toEpochDays()) return
-        if (taskPlanner.isTomorrowPlanned()) return
+        if (taskRepository.isTomorrowPlanned()) return
 
         setDefaultLocales(settingsRepository.getLanguage())
         val manager = context.getSystemService(NotificationManager::class.java)

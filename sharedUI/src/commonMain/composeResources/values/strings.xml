@@ -13,7 +13,6 @@
     <string name="new_task">New Task</string>
     <string name="nothing_planned">Nothing planned yet. Add your most important tasks for today.</string>
     <string name="nothing_planned_tomorrow">Nothing planned yet. Add your most important tasks for tomorrow.</string>
-    <string name="routines_empty">Repeating tasks show up on your list automatically when they are due.</string>
     <string name="progress_all_done">All done. Enjoy the rest of your day!</string>
     <string name="progress_start">Start with the first task. One at a time.</string>
     <string name="progress_halfway">More than halfway there!</string>
@@ -33,17 +32,6 @@
     <string name="show_less">Show less</string>
     <string name="task_placeholder">What do you want to get done?</string>
     <string name="delete">Delete</string>
-    <string name="routine">Routine</string>
-    <string name="routines">Routines</string>
-    <string name="routine_placeholder">What do you want to repeat?</string>
-    <string name="new_routine">New routine</string>
-    <string name="edit_routine">Edit routine</string>
-    <string name="daily">Daily</string>
-    <string name="weekly">Weekly</string>
-    <string name="every_day">Every day</string>
-    <string name="every_n_days">Every %1$d days</string>
-    <string name="decrease">Decrease</string>
-    <string name="increase">Increase</string>
     <string name="colors">Colors</string>
     <string name="colors_material">Material</string>
     <string name="colors_neutral">Neutral</string>

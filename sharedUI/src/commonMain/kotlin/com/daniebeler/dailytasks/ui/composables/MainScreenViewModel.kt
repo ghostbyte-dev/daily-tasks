@@ -5,11 +5,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.daniebeler.dailytasks.db.Routine
 import com.daniebeler.dailytasks.db.Task
-import com.daniebeler.dailytasks.repository.RoutineEditor
-import com.daniebeler.dailytasks.repository.RoutineRepository
-import com.daniebeler.dailytasks.repository.TaskPlanner
 import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.utils.today
 import dev.zacsweers.metro.AppScope
@@ -24,10 +20,7 @@ import kotlinx.coroutines.sync.withLock
 @ViewModelKey
 @ContributesIntoMap(AppScope::class)
 class MainScreenViewModel(
-    private val taskRepository: TaskRepository,
-    private val routineRepository: RoutineRepository,
-    private val routineEditor: RoutineEditor,
-    private val taskPlanner: TaskPlanner
+    private val taskRepository: TaskRepository
 ) : ViewModel() {
 
     var listToday by mutableStateOf<List<Task>>(emptyList())
@@ -37,9 +30,6 @@ class MainScreenViewModel(
 
     /** Unfinished tasks of earlier days. Those checked off stay until the next reload. */
     var listOverdue by mutableStateOf<List<Task>>(emptyList())
-        private set
-
-    var routines by mutableStateOf<List<Routine>>(emptyList())
         private set
 
     /** Whether there are no tasks of any day yet. False until that is known. */
@@ -60,10 +50,8 @@ class MainScreenViewModel(
         viewModelScope.launch {
             loadMutex.withLock {
                 val day = today()
-                taskPlanner.generateDueRoutines()
                 val hasTasks = taskRepository.hasTasks()
-                val allRoutines = routineRepository.getAll()
-                val overdue = taskPlanner.getOverdueTasks()
+                val overdue = taskRepository.getOverdueTasks()
                 val tasksToday = taskRepository.getTasksOfToday().sortedBy { it.orderNumber }
                 val tasksTomorrow =
                     taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
@@ -72,7 +60,6 @@ class MainScreenViewModel(
                 listToday = tasksToday
                 listTomorrow = tasksTomorrow
                 listOverdue = overdue
-                routines = allRoutines
                 isNewUser = !hasTasks
             }
         }
@@ -98,20 +85,6 @@ class MainScreenViewModel(
     fun loadNewDay() {
         if (today() != currentDay) loadData()
     }
-
-    /** Shows changed routines, and what they changed about tomorrow. */
-    private suspend fun reloadRoutines() {
-        taskPlanner.generateDueRoutines()
-        listTomorrow = taskRepository.getTasksOfTomorrow().sortedBy { it.orderNumber }
-            // Close gaps in the order numbers
-            .mapIndexed { i, t -> t.copy(orderNumber = i) }
-        saveOrder(isForToday = false)
-        routines = routineRepository.getAll()
-    }
-
-    /** Whether [task] comes from a routine that still exists. */
-    fun isRoutine(task: Task): Boolean =
-        task.routineId != null && routines.any { it.id == task.routineId }
 
     private fun tasksFor(isForToday: Boolean): List<Task> =
         if (isForToday) listToday else listTomorrow
@@ -245,29 +218,6 @@ class MainScreenViewModel(
     private fun saveOrder(tasks: List<Task>) {
         viewModelScope.launch {
             tasks.forEach { taskRepository.updateTaskOrder(it.id, it.orderNumber) }
-        }
-    }
-
-    fun addRoutine(name: String, intervalDays: Int) {
-        viewModelScope.launch {
-            routineEditor.add(name, intervalDays)
-            reloadRoutines()
-        }
-    }
-
-    /** Applies from tomorrow on. Tasks of today and earlier days stay as they are. */
-    fun updateRoutine(id: Long, name: String, intervalDays: Int) {
-        viewModelScope.launch {
-            routineEditor.update(id, name, intervalDays)
-            reloadRoutines()
-        }
-    }
-
-    /** Also deletes the task for tomorrow, but not those of today and earlier days. */
-    fun deleteRoutine(id: Long) {
-        viewModelScope.launch {
-            routineEditor.delete(id)
-            reloadRoutines()
         }
     }
 }

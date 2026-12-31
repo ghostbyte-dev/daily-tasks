@@ -1,7 +1,6 @@
 package com.daniebeler.dailytasks.di
 
 import com.daniebeler.dailytasks.db.AppDatabase
-import com.daniebeler.dailytasks.db.RoutineDao
 import com.daniebeler.dailytasks.db.TaskDao
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
@@ -15,7 +14,4 @@ object DatabaseBindings {
 
     @Provides
     fun provideTaskDao(db: AppDatabase): TaskDao = db.taskDao()
-
-    @Provides
-    fun provideRoutineDao(db: AppDatabase): RoutineDao = db.routineDao()
 }

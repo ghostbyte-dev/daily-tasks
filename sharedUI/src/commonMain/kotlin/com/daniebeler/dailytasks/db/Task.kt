@@ -10,6 +10,5 @@ data class Task(
     val date: Long,
     val name: String,
     val isCompleted: Boolean,
-    val orderNumber: Int = 0,
-    val routineId: Long? = null
+    val orderNumber: Int = 0
 )

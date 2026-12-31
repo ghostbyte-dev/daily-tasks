@@ -2,7 +2,6 @@ package com.daniebeler.dailytasks.widget
 
 import com.daniebeler.dailytasks.db.AppDatabase
 import com.daniebeler.dailytasks.utils.APP_GROUP
-import com.daniebeler.dailytasks.utils.TABLE_ROUTINES
 import com.daniebeler.dailytasks.utils.TABLE_TASKS
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -40,7 +39,7 @@ class WidgetUpdater(private val database: AppDatabase) {
     @OptIn(FlowPreview::class)
     fun start(reload: () -> Unit) {
         val tables = database.invalidationTracker
-            .createFlow(TABLE_TASKS, TABLE_ROUTINES, emitInitialState = false)
+            .createFlow(TABLE_TASKS, emitInitialState = false)
             .map {}
         job?.cancel()
         job = scope.launch {

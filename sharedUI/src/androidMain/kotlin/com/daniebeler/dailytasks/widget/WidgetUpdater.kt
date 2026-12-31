@@ -5,14 +5,12 @@ import android.content.SharedPreferences
 import androidx.glance.appwidget.updateAll
 import com.daniebeler.dailytasks.db.AppDatabase
 import com.daniebeler.dailytasks.repository.SettingsRepository
-import com.daniebeler.dailytasks.repository.TaskPlanner
 import com.daniebeler.dailytasks.repository.TaskRepository
 import com.daniebeler.dailytasks.settings.SETTINGS_PREFERENCES
 import com.daniebeler.dailytasks.settings.ThemeMode
 import com.daniebeler.dailytasks.settings.setDefaultLocales
 import com.daniebeler.dailytasks.ui.theme.colorSchemeOf
 import com.daniebeler.dailytasks.ui.theme.dynamicColorScheme
-import com.daniebeler.dailytasks.utils.TABLE_ROUTINES
 import com.daniebeler.dailytasks.utils.TABLE_TASKS
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.Inject
@@ -40,7 +38,6 @@ class WidgetUpdater(
     private val context: Context,
     private val database: AppDatabase,
     private val taskRepository: TaskRepository,
-    private val taskPlanner: TaskPlanner,
     private val settingsRepository: SettingsRepository
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -54,7 +51,7 @@ class WidgetUpdater(
     @OptIn(FlowPreview::class)
     fun start() {
         val tables = database.invalidationTracker
-            .createFlow(TABLE_TASKS, TABLE_ROUTINES, emitInitialState = false)
+            .createFlow(TABLE_TASKS, emitInitialState = false)
             .map {}
         scope.launch {
             // Reordering, for example, writes every task on its own
@@ -73,9 +70,6 @@ class WidgetUpdater(
     }
 
     internal suspend fun loadState(): WidgetState {
-        // Nobody may have opened the app yet today
-        taskPlanner.generateDueRoutines()
-
         val themeMode = settingsRepository.getThemeMode()
         val colors = settingsRepository.getColors()
         val light = colorSchemeOf(colors, false, dynamicColorScheme(context, false))
@@ -89,7 +83,7 @@ class WidgetUpdater(
                 light = if (themeMode == ThemeMode.DARK) dark else light,
                 dark = if (themeMode == ThemeMode.LIGHT) light else dark
             ),
-            texts = WidgetTexts.load(tasks, overdueCount = taskPlanner.getOverdueTasks().size)
+            texts = WidgetTexts.load(tasks, overdueCount = taskRepository.getOverdueTasks().size)
         )
     }
 

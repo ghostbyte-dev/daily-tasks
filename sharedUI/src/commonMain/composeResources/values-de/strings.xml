@@ -14,7 +14,6 @@
     <string name="new_task">Neue Aufgabe</string>
     <string name="nothing_planned">Noch nichts geplant. Füge deine wichtigsten Aufgaben für heute hinzu.</string>
     <string name="nothing_planned_tomorrow">Noch nichts geplant. Füge deine wichtigsten Aufgaben für morgen hinzu.</string>
-    <string name="routines_empty">Wiederkehrende Aufgaben erscheinen automatisch auf deiner Liste, wenn sie fällig sind.</string>
     <string name="progress_all_done">Alles erledigt. Genieß den Rest des Tages!</string>
     <string name="progress_start">Beginne mit der ersten Aufgabe. Eine nach der anderen.</string>
     <string name="progress_halfway">Mehr als die Hälfte ist geschafft!</string>
@@ -34,17 +33,6 @@
     <string name="show_less">Weniger anzeigen</string>
     <string name="task_placeholder">Was möchtest du erledigen?</string>
     <string name="delete">Löschen</string>
-    <string name="routine">Routine</string>
-    <string name="routines">Routinen</string>
-    <string name="routine_placeholder">Was möchtest du wiederholen?</string>
-    <string name="new_routine">Neue Routine</string>
-    <string name="edit_routine">Routine bearbeiten</string>
-    <string name="daily">Täglich</string>
-    <string name="weekly">Wöchentlich</string>
-    <string name="every_day">Jeden Tag</string>
-    <string name="every_n_days">Alle %1$d Tage</string>
-    <string name="decrease">Verringern</string>
-    <string name="increase">Erhöhen</string>
     <string name="colors">Farben</string>
     <string name="colors_material">Material</string>
     <string name="colors_neutral">Neutral</string>

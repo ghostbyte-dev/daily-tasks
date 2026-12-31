@@ -41,8 +41,6 @@ struct TodayProvider: TimelineProvider {
         guard let store = TaskStore() else {
             return [now, midnight].map { TodayEntry(date: $0, day: DayTasks()) }
         }
-        // Nobody may have opened the app yet today
-        store.generateDueRoutines(today: TaskStore.epochDay(of: now))
         return [now, midnight].map {
             TodayEntry(date: $0, day: store.tasks(on: TaskStore.epochDay(of: $0)))
         }

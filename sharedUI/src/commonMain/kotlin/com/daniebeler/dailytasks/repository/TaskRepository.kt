@@ -18,6 +18,10 @@ class TaskRepository(
         return taskDao.getTasksFromDay(tomorrow().toEpochDays())
     }
 
+    suspend fun isTomorrowPlanned(): Boolean {
+        return getTasksOfTomorrow().isNotEmpty()
+    }
+
     /** Unfinished tasks of earlier days. */
     suspend fun getOverdueTasks(): List<Task> {
         return taskDao.getUnfinishedTasksBefore(today().toEpochDays())

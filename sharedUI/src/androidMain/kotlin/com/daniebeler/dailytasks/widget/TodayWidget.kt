@@ -44,6 +44,7 @@ import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
+import androidx.glance.layout.wrapContentHeight
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
@@ -122,7 +123,8 @@ private fun WidgetContent(state: WidgetState) {
                 total = state.tasks.size,
                 colors = colors
             )
-            LazyColumn(GlanceModifier.fillMaxWidth().defaultWeight()) {
+            // Only as high as its tasks, as a list doesn't pass on taps on its empty space
+            LazyColumn(GlanceModifier.fillMaxWidth().wrapContentHeight()) {
                 itemsIndexed(state.tasks, itemId = { _, task -> task.id }) { index, task ->
                     TaskRow(task, texts.checkboxes[task.id], colors, hasDivider = index > 0)
                 }
@@ -177,7 +179,7 @@ private fun TaskRow(
     colors: WidgetColors,
     hasDivider: Boolean
 ) {
-    Column(GlanceModifier.fillMaxWidth()) {
+    Column(GlanceModifier.fillMaxWidth().clickable(actionStartActivity<MainActivity>())) {
         if (hasDivider) {
             Box(GlanceModifier.fillMaxWidth().padding(horizontal = HorizontalPadding)) {
                 Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.divider)) {}
@@ -186,7 +188,6 @@ private fun TaskRow(
         Row(
             modifier = GlanceModifier
                 .fillMaxWidth()
-                .clickable(actionStartActivity<MainActivity>())
                 // The touch target of the checkbox adds another 11 dp at the end
                 .padding(start = HorizontalPadding, end = 5.dp, top = 2.dp, bottom = 2.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -245,7 +246,10 @@ private fun Checkbox(task: Task, description: String?, colors: WidgetColors) {
     }
 }
 
-/** One segment per task like in the app. Tinted images, so that it follows the dark mode. */
+/**
+ * One segment per task, green once all are done, like in the app. Tinted images, so that it
+ * follows the dark mode.
+ */
 @Composable
 private fun ProgressBar(done: Int, total: Int, colors: WidgetColors) {
     val density = LocalContext.current.resources.displayMetrics.density
@@ -254,7 +258,8 @@ private fun ProgressBar(done: Int, total: Int, colors: WidgetColors) {
     Box(GlanceModifier.fillMaxWidth().padding(horizontal = HorizontalPadding)) {
         BarSegments(total, total, width, density, ColorFilter.tint(colors.track))
         if (done > 0) {
-            BarSegments(done, total, width, density, ColorFilter.tint(colors.primary))
+            val color = if (done == total) colors.success else colors.primary
+            BarSegments(done, total, width, density, ColorFilter.tint(color))
         }
     }
 }

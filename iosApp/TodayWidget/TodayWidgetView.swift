@@ -164,11 +164,13 @@ private struct CheckMark: Shape {
     }
 }
 
-/// One segment per task, filled from the start.
+/// One segment per task, filled from the start. Green once all are done, like in the app.
 private struct ProgressBar: View {
     let done: Int
     let total: Int
     let theme: WidgetTheme
+
+    private var color: Color { done == total ? theme.success : theme.primary }
 
     var body: some View {
         GeometryReader { geometry in
@@ -177,14 +179,14 @@ private struct ProgressBar: View {
                 HStack(spacing: 3) {
                     ForEach(0..<total, id: \.self) { index in
                         RoundedRectangle(cornerRadius: 3)
-                            .fill(index < done ? theme.primary : theme.track)
+                            .fill(index < done ? color : theme.track)
                     }
                 }
             } else {
                 ZStack(alignment: .leading) {
                     RoundedRectangle(cornerRadius: 3).fill(theme.track)
                     RoundedRectangle(cornerRadius: 3)
-                        .fill(theme.primary)
+                        .fill(color)
                         .frame(width: geometry.size.width * CGFloat(done) / CGFloat(total))
                 }
             }

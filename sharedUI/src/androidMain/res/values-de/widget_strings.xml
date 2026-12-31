@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_description">Hake deine Aufgaben für heute direkt auf dem Startbildschirm ab</string>
+    <string name="widget_preview_title">Heute</string>
+    <string name="widget_preview_progress">1 von 3 erledigt</string>
+    <string name="widget_preview_task_1">Präsentation fertigstellen</string>
+    <string name="widget_preview_task_2">Zahnarzt anrufen</string>
+    <string name="widget_preview_task_3">Laufen gehen</string>
+</resources>

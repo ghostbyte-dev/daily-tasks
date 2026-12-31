@@ -1,0 +1,92 @@
+<resources>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="today">Today</string>
+    <string name="save">Save</string>
+    <string name="settings">Settings</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="back">Back</string>
+    <string name="new_task_for_today">New task for today</string>
+    <string name="new_task_for_tomorrow">New task for tomorrow</string>
+    <string name="plan_tomorrow">Plan tomorrow</string>
+    <string name="new_task">New Task</string>
+    <string name="nothing_planned">Nothing planned yet. Add your most important tasks for today.</string>
+    <string name="nothing_planned_tomorrow">Nothing planned yet. Add your most important tasks for tomorrow.</string>
+    <string name="progress_all_done">All done. Enjoy the rest of your day!</string>
+    <string name="progress_start">Start with the first task. One at a time.</string>
+    <string name="progress_halfway">More than halfway there!</string>
+    <string name="progress_good_start">Good start, keep going.</string>
+    <string name="progress_count">%1$d of %2$d done</string>
+    <string name="edit_task">Edit task</string>
+    <string name="move_to_tomorrow">Move to tomorrow</string>
+    <string name="move_to_today">Move to today</string>
+    <string name="overdue_title">Still open</string>
+    <string name="overdue_count">%1$d from earlier</string>
+    <string name="mark_done">Mark “%1$s” as done</string>
+    <string name="mark_not_done">Mark “%1$s” as not done</string>
+    <string name="overdue_move_all">Move all to today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="days_ago">%1$d days ago</string>
+    <string name="show_all">Show all (%1$d)</string>
+    <string name="show_less">Show less</string>
+    <string name="task_placeholder">What do you want to get done?</string>
+    <string name="delete">Delete</string>
+    <string name="colors">Colors</string>
+    <string name="colors_material">Material</string>
+    <string name="colors_neutral">Neutral</string>
+    <string name="colors_pink">Pink</string>
+    <string name="language">Language</string>
+    <string name="system_default">System</string>
+    <string name="widget">Widget</string>
+    <string name="widget_setting_title">Home screen widget</string>
+    <string name="widget_setting_description">See today's tasks on your home screen and check them off.</string>
+    <string name="widget_add">Add</string>
+    <string name="widget_manual">Long-press your home screen, choose Widgets and look for Daily Tasks.</string>
+    <string name="widget_manual_ios">Long-press your home screen, tap Edit, then Add Widget, and look for Daily Tasks.</string>
+    <string name="cancel">Cancel</string>
+    <string name="reminder">Reminder</string>
+    <string name="reminder_setting_title">Evening reminder</string>
+    <string name="reminder_setting_description">Reminds you to plan tomorrow, unless you already did.</string>
+    <string name="reminder_time">Time</string>
+    <string name="reminder_not_allowed">Notifications aren't allowed for Daily Tasks.</string>
+    <string name="reminder_allow">Allow</string>
+    <string name="reminder_text">What do you want to get done tomorrow?</string>
+    <string name="how_it_works">How it works</string>
+    <string name="how_it_works_setting_description">The simple method behind Daily Tasks.</string>
+    <string name="how_it_works_plan_title">Plan in the evening</string>
+    <string name="how_it_works_plan_text">Write down what matters most for tomorrow.</string>
+    <string name="how_it_works_order_title">Put it in order</string>
+    <string name="how_it_works_order_text">The most important task goes first.</string>
+    <string name="how_it_works_focus_title">One at a time</string>
+    <string name="how_it_works_focus_text">Start at the top and finish a task before moving on to the next.</string>
+    <string name="how_it_works_move_title">Move on what's left</string>
+    <string name="how_it_works_move_text">Unfinished tasks can move to the next day.</string>
+    <string name="how_it_works_about">Daily Tasks is loosely based on the Ivy Lee method, a productivity routine from around 1918. Take from it what works for you.</string>
+    <string name="how_it_works_learn_more">Learn more</string>
+    <!-- Day of the week, month, day of the month -->
+    <string name="day_date">%1$s, %2$s %3$d</string>
+    <string-array name="day_names">
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+        <item>Saturday</item>
+        <item>Sunday</item>
+    </string-array>
+    <string-array name="month_names">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
+</resources>

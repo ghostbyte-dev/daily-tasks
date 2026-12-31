@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tomorrow">Morgen</string>
+    <string name="today">Heute</string>
+    <string name="save">Speichern</string>
+    <string name="settings">Einstellungen</string>
+    <string name="theme">Design</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="back">Zurück</string>
+    <string name="new_task_for_today">Neue Aufgabe für heute</string>
+    <string name="new_task_for_tomorrow">Neue Aufgabe für morgen</string>
+    <string name="plan_tomorrow">Morgen planen</string>
+    <string name="new_task">Neue Aufgabe</string>
+    <string name="nothing_planned">Noch nichts geplant. Füge deine wichtigsten Aufgaben für heute hinzu.</string>
+    <string name="nothing_planned_tomorrow">Noch nichts geplant. Füge deine wichtigsten Aufgaben für morgen hinzu.</string>
+    <string name="progress_all_done">Alles erledigt. Genieß den Rest des Tages!</string>
+    <string name="progress_start">Beginne mit der ersten Aufgabe. Eine nach der anderen.</string>
+    <string name="progress_halfway">Mehr als die Hälfte ist geschafft!</string>
+    <string name="progress_good_start">Guter Anfang, weiter so.</string>
+    <string name="progress_count">%1$d von %2$d erledigt</string>
+    <string name="edit_task">Aufgabe bearbeiten</string>
+    <string name="move_to_tomorrow">Auf morgen verschieben</string>
+    <string name="move_to_today">Auf heute verschieben</string>
+    <string name="overdue_title">Noch offen</string>
+    <string name="overdue_count">%1$d von früher</string>
+    <string name="mark_done">„%1$s“ als erledigt markieren</string>
+    <string name="mark_not_done">„%1$s“ als nicht erledigt markieren</string>
+    <string name="overdue_move_all">Alle auf heute</string>
+    <string name="yesterday">Gestern</string>
+    <string name="days_ago">Vor %1$d Tagen</string>
+    <string name="show_all">Alle anzeigen (%1$d)</string>
+    <string name="show_less">Weniger anzeigen</string>
+    <string name="task_placeholder">Was möchtest du erledigen?</string>
+    <string name="delete">Löschen</string>
+    <string name="colors">Farben</string>
+    <string name="colors_material">Material</string>
+    <string name="colors_neutral">Neutral</string>
+    <string name="colors_pink">Pink</string>
+    <string name="language">Sprache</string>
+    <string name="system_default">System</string>
+    <string name="widget">Widget</string>
+    <string name="widget_setting_title">Startbildschirm-Widget</string>
+    <string name="widget_setting_description">Sieh deine Aufgaben für heute auf dem Startbildschirm und hake sie ab.</string>
+    <string name="widget_add">Hinzufügen</string>
+    <string name="widget_manual">Halte den Startbildschirm gedrückt, wähle Widgets und suche nach Daily Tasks.</string>
+    <string name="widget_manual_ios">Halte den Home-Bildschirm gedrückt, tippe auf Bearbeiten, dann auf Widget hinzufügen, und suche nach Daily Tasks.</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="reminder">Erinnerung</string>
+    <string name="reminder_setting_title">Erinnerung am Abend</string>
+    <string name="reminder_setting_description">Erinnert dich daran, morgen zu planen, falls du es noch nicht getan hast.</string>
+    <string name="reminder_time">Uhrzeit</string>
+    <string name="reminder_not_allowed">Daily Tasks darf keine Mitteilungen senden.</string>
+    <string name="reminder_allow">Erlauben</string>
+    <string name="reminder_text">Was möchtest du morgen erledigen?</string>
+    <string name="how_it_works">So funktioniert’s</string>
+    <string name="how_it_works_setting_description">Die einfache Methode hinter Daily Tasks.</string>
+    <string name="how_it_works_plan_title">Am Abend planen</string>
+    <string name="how_it_works_plan_text">Schreib auf, was morgen am wichtigsten ist.</string>
+    <string name="how_it_works_order_title">Sortieren</string>
+    <string name="how_it_works_order_text">Die wichtigste Aufgabe kommt zuerst.</string>
+    <string name="how_it_works_focus_title">Eine nach der anderen</string>
+    <string name="how_it_works_focus_text">Beginne ganz oben und erledige eine Aufgabe, bevor du mit der nächsten anfängst.</string>
+    <string name="how_it_works_move_title">Offenes verschieben</string>
+    <string name="how_it_works_move_text">Was du nicht schaffst, kannst du auf den nächsten Tag verschieben.</string>
+    <string name="how_it_works_about">Daily Tasks basiert lose auf der Ivy-Lee-Methode, einer Produktivitätsroutine aus der Zeit um 1918.</string>
+    <string name="how_it_works_learn_more">Mehr erfahren</string>
+    <!-- Day of the week, month, day of the month -->
+    <string name="day_date">%1$s, %3$d. %2$s</string>
+    <string-array name="day_names">
+        <item>Montag</item>
+        <item>Dienstag</item>
+        <item>Mittwoch</item>
+        <item>Donnerstag</item>
+        <item>Freitag</item>
+        <item>Samstag</item>
+        <item>Sonntag</item>
+    </string-array>
+    <string-array name="month_names">
+        <item>Januar</item>
+        <item>Februar</item>
+        <item>März</item>
+        <item>April</item>
+        <item>Mai</item>
+        <item>Juni</item>
+        <item>Juli</item>
+        <item>August</item>
+        <item>September</item>
+        <item>Oktober</item>
+        <item>November</item>
+        <item>Dezember</item>
+    </string-array>
+</resources>

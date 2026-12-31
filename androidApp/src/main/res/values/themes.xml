@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Only visible until Compose draws; the app theme is in DailyTasksTheme. -->
+    <style name="Theme.DailyTasks" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/splash_light</item>
+    </style>
+</resources>

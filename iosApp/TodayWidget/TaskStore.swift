@@ -21,7 +21,7 @@ struct DayTasks {
 /// The Kotlin code isn't available in the widget. The queries are the same as in TaskDao.kt, and
 /// the table is that of Task.kt.
 final class TaskStore {
-    static let appGroup = "group.com.daniebeler.dailytasks"
+    static let appGroup = "group.dev.ghostbyte.dailytasks"
 
     private let database: OpaquePointer
 

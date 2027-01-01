@@ -6,7 +6,7 @@ import platform.Foundation.NSFileManager
 import platform.Foundation.NSUserDomainMask
 
 /** Shared with the widget. Also in the entitlements of both targets and in TaskStore.swift. */
-internal const val APP_GROUP = "group.com.daniebeler.dailytasks"
+internal const val APP_GROUP = "group.dev.ghostbyte.dailytasks"
 
 /** Path of the database in the app group, so that the widget can open it as well. */
 @OptIn(ExperimentalForeignApi::class)
